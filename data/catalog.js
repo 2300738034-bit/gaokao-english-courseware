@@ -125,6 +125,11 @@ window.CATALOG = {
           title: "定语从句课件",
           file: "courseware/定语从句课件.html",
           added: "2026-11-26"
+        },
+        {
+          title: "状语从句课件",
+          file: "courseware/状语从句课件.html",
+          added: "2026-11-26"
         }
       ]
     },

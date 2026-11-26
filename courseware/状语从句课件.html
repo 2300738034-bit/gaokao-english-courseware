@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高考英语语法 · 状语从句</title>
+<style>
+  :root{
+    --ink:#46413b;
+    --muted:#8c857b;
+    --line:#e6ded1;
+    --bg:#f4efe6;
+    --paper:#fcf9f3;
+    --paper-2:#f6f0e6;
+    --ink-soft:#5c564f;
+
+    --clay:#c2a18b;  --clay-deep:#9c7d68;  --clay-bg:#f4ece6;   /* 条件 */
+    --sage:#9aa98d;  --sage-deep:#75856a;  --sage-bg:#eef1ea;   /* 让步 */
+    --blue:#8a9aa8;  --blue-deep:#647887;  --blue-bg:#edf1f3;   /* 时间、地点 */
+    --lav:#a49bb0;   --lav-deep:#7d7390;   --lav-bg:#f0edf3;    /* 目的、结果 */
+    --rose:#c09892;  --rose-deep:#98706a;  --rose-bg:#f5ecea;   /* 比较、方式、练习 */
+
+    --gold:#b99c6a;  --gold-deep:#937a48;  --gold-bg:#f3ecdd;
+    --warn:#b48780;  --warn-deep:#966963;  --warn-bg:#f5e7e4;
+    --tip:#7e96a5;   --tip-bg:#edf1f3;
+
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:58px 44px 96px}
+  .slide{position:absolute;width:min(1200px,100%);max-height:100%;background:var(--paper);border-radius:22px;box-shadow:0 26px 60px -26px rgba(92,82,66,.34), 0 0 0 1px rgba(92,82,66,.05);padding:42px 52px;opacity:0;transform:translateX(42px);pointer-events:none;transition:opacity .45s ease, transform .45s ease;overflow:hidden;display:flex;flex-direction:column}
+  .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+  .slide.prev{transform:translateX(-42px)}
+  .slide.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .slide.scroll::-webkit-scrollbar{width:7px}
+  .slide.scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+  .slide.scroll::-webkit-scrollbar-track{background:transparent}
+  .slide.scroll .head{position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0 14px;margin-bottom:12px}
+  .slide .anim{opacity:0;transform:translateY(14px)}
+  .slide.active .anim{opacity:1;transform:none;transition:opacity .5s ease, transform .5s ease;transition-delay:calc(var(--i,0)*70ms + 60ms)}
+
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  .part-badge{font-size:13px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--pc,#8a8378);padding:6px 15px;border-radius:99px;white-space:nowrap}
+  .head h2{font-size:27px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+  .head .en{font-size:14px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+
+  .slide.cover{background:radial-gradient(900px 520px at 88% -10%, rgba(185,156,106,.30), transparent 60%),radial-gradient(720px 540px at -10% 112%, rgba(138,154,168,.34), transparent 55%),linear-gradient(135deg,#5f6f78 0%,#7b8a90 50%,#9aa98d 100%);color:#fff;justify-content:center}
+  .cover .brand-line{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#b99c6a,#c9b88f,#9aa98d,#8a9aa8,#a49bb0)}
+  .cover .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#eef1f3;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:7px 16px;border-radius:99px;margin-bottom:26px}
+  .cover h1{font-size:52px;font-weight:900;line-height:1.2;letter-spacing:.02em}
+  .cover h1 .hl{color:#e4d3ad}
+  .cover .sub{margin-top:18px;font-size:20px;color:#e7ebee;font-weight:500;line-height:1.7}
+  .cover .meta{margin-top:40px;display:flex;gap:28px;font-size:14px;color:#c9d3da;font-weight:600}
+  .cover .meta b{color:#fff}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:10px;font-size:15px;font-weight:800;color:#fff;background:var(--pc,#8a8378);margin-bottom:10px;padding:0 9px}
+  .card h4{font-size:18px;font-weight:800;margin-bottom:4px;color:var(--ink)}
+  .card .cn{font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.5}
+  .card .frm{font-size:16px;font-weight:800;color:var(--pc,#8a8378);margin-top:8px;letter-spacing:.02em;font-family:"SF Mono",ui-monospace,monospace}
+  .card .eg{font-size:13px;color:#6f6a62;margin-top:8px;line-height:1.6;word-break:break-all}
+  .card .eg b{color:#3f3b35;font-weight:700}
+
+  .key{color:var(--pc-deep,#937a48);font-weight:800}
+  .gold{color:var(--gold-deep);font-weight:800}
+  .red{color:var(--warn-deep);font-weight:800}
+
+  .ex{background:var(--paper-2);border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin-top:8px}
+  .ex + .ex{margin-top:12px}
+  .ex .lead{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ex .lead .pill{background:var(--gold-bg);color:var(--gold-deep)}
+  .cn-src{font-size:16px;font-weight:600;color:var(--ink);line-height:1.6}
+  .cn-src b{color:var(--gold-deep)}
+  .en-ref{font-size:15.5px;font-weight:700;color:var(--pc-deep,#5c7383);margin-top:8px;line-height:1.55;word-break:break-word}
+  .en-ref .mt{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--pc,#8a8378);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+  .ana{margin-top:9px;font-size:13.5px;color:#6f6a62;line-height:1.65}
+  .ana b{color:var(--gold-deep)}
+
+  .formula{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 15px;margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)}
+  .formula .fb{display:inline-block;background:var(--pc,#8a8378);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 9px;margin-right:8px}
+
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--gold-bg);border:1px solid #e6d8ba;border-left:4px solid var(--gold);border-radius:12px;padding:13px 17px;margin-top:14px;font-size:15px;line-height:1.65}
+  .note .ico{font-size:18px;line-height:1.4}
+  .note b{color:var(--gold-deep)}
+
+  .tip{display:flex;gap:10px;align-items:flex-start;background:var(--tip-bg);border:1px solid #d5e0e4;border-left:4px solid var(--tip);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--blue-deep)}
+  .tip b{color:var(--blue-deep)}
+
+  .warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid #ecd2cd;border-left:4px solid var(--warn);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--warn-deep)}
+  .warn b{color:var(--warn-deep)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .cols .ex{margin-top:0}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.05em;color:var(--muted);background:var(--paper-2);font-weight:700}
+  td .en{font-weight:700;color:#3f3b35}
+  td .cn{color:var(--muted);font-size:12.5px}
+  td b{color:var(--pc-deep,#5c7383)}
+
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--tip-bg);color:var(--blue-deep);margin-right:6px}
+
+  .wordlist{font-size:13.5px;color:#5c564f;line-height:1.9;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+  .wordlist b{color:var(--pc-deep,#5c7383)}
+
+  .sum-block{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--paper)}
+  .sum-block h4{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+  .sum-block .dot{width:10px;height:10px;border-radius:3px;background:var(--pc,#8a8378)}
+  .sum-block ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .sum-block li{font-size:13px;color:#5c564f;line-height:1.5}
+  .sum-block li b{color:var(--ink)}
+
+  .motto{margin-top:18px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);background:var(--gold-bg);border:1px solid #e6d8ba;border-radius:14px;padding:16px}
+  .motto span{color:var(--warn-deep)}
+
+  .reveal{margin-top:9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .reveal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--pc-deep,#5c7383);background:var(--paper-2);user-select:none}
+  .reveal summary::-webkit-details-marker{display:none}
+  .reveal summary .caret{display:inline-block;transition:transform .2s;font-size:11px}
+  .reveal[open] summary .caret{transform:rotate(90deg)}
+  .reveal .ans{padding:11px 14px 13px;border-top:1px dashed var(--line);font-size:14.5px}
+  .reveal .ans .en{font-weight:800;color:var(--pc-deep,#5c7383);line-height:1.6}
+  .reveal .ans .mark{margin-top:7px;font-size:13px;color:#6f6a62;line-height:1.6}
+  .reveal .ans .mark b{color:var(--gold-deep)}
+
+  /* 选择题紧凑样式 */
+  .mc{background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:10px}
+  .mc .q{font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
+  .mc .q .qn{color:var(--gold-deep);font-weight:800;margin-right:6px}
+  .mc .q u{text-decoration:none;border-bottom:2px solid var(--gold);color:var(--gold-deep);font-weight:700}
+  .mc .opts{display:flex;flex-wrap:wrap;gap:3px 20px;margin-top:7px}
+  .mc .opts span{font-size:13px;color:var(--muted);font-weight:600}
+  .mc details{margin-top:8px}
+
+  #nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:50;background:rgba(252,249,243,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 12px;box-shadow:0 12px 32px -14px rgba(92,82,66,.32)}
+  #nav button{border:none;background:var(--paper);border:1px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5c564f;transition:.15s}
+  #nav button:hover:not(:disabled){background:var(--paper-2);border-color:var(--gold);color:var(--gold-deep)}
+  #nav button:disabled{opacity:.35;cursor:default}
+  #nav .counter{font-size:14px;font-weight:700;color:#5c564f;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  #nav .counter b{color:var(--gold-deep);font-size:16px}
+  #nav #menuBtn{width:auto;border-radius:99px;padding:0 16px;font-size:13px;font-weight:700;gap:7px}
+  #progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#9aa98d,#8a9aa8,#c2a18b,#a49bb0);z-index:60;width:0;transition:width .35s ease}
+  #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:3px;font-size:12px;color:#b3ab9f;z-index:40;white-space:nowrap}
+
+  #drawerTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:80;cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px;padding:16px 10px;background:linear-gradient(180deg,#8a9aa8,#647887);color:#fff;border-radius:0 14px 14px 0;box-shadow:4px 8px 20px -8px rgba(92,82,66,.45);transition:padding .2s ease, box-shadow .2s ease;writing-mode:vertical-rl;letter-spacing:.3em;font-weight:800;font-size:14px}
+  #drawerTab:hover{padding:20px 11px;box-shadow:6px 12px 28px -8px rgba(92,82,66,.55)}
+  #drawerTab .darr{display:inline-block;transition:transform .25s ease;writing-mode:horizontal-tb;font-size:13px}
+
+  #drawerOverlay{position:fixed;inset:0;background:rgba(70,63,55,.34);backdrop-filter:blur(3px);z-index:85;opacity:0;pointer-events:none;transition:opacity .28s ease}
+  #drawerOverlay.open{opacity:1;pointer-events:auto}
+  #drawerPanel{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:var(--paper);box-shadow:24px 0 50px -30px rgba(92,82,66,.5);z-index:86;transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,.9,.3,1);display:flex;flex-direction:column}
+  #drawerOverlay.open #drawerPanel{transform:translateX(0)}
+  #drawerPanel .dp-head{padding:22px 22px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#8a9aa8 0%,#647887 100%);color:#fff}
+  #drawerPanel .dp-head .k{font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.8}
+  #drawerPanel .dp-head h3{font-size:19px;font-weight:800;margin-top:4px}
+  #drawerPanel .dp-head .sub{font-size:12px;opacity:.85;margin-top:3px}
+  #drawerPanel .dp-head .close{position:absolute;top:18px;right:18px;border:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;color:#fff;line-height:1}
+  #drawerPanel .dp-head .close:hover{background:rgba(255,255,255,.28)}
+  #drawerList{overflow-y:auto;padding:10px 14px 34px;flex:1}
+  .dp-sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:18px 6px 6px}
+  .dp-sec .swatch{width:9px;height:9px;border-radius:3px}
+  .dp-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border:none;background:transparent;border-radius:10px;cursor:pointer;font-size:14px;color:#4c4740;transition:.13s}
+  .dp-item:hover{background:var(--paper-2)}
+  .dp-item.active{background:var(--gold-bg);color:var(--gold-deep);font-weight:700}
+  .dp-item .n{font-size:12px;font-weight:800;color:#b3ab9f;min-width:22px;text-align:right}
+
+  @media (max-width:900px){
+    #stage{padding:18px 14px 88px}
+    .slide{padding:26px 22px;border-radius:15px}
+    .g2,.g3,.g4,.cols{grid-template-columns:1fr 1fr}
+    .head h2{font-size:21px}
+    .cover h1{font-size:34px}
+    .cover .sub{font-size:16px}
+    .cn-src{font-size:15px}
+    #drawerTab{padding:13px 8px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="stage">
+
+  <!-- 1 封面 -->
+  <section class="slide cover active" data-title="封面" data-sec="封面">
+    <div class="brand-line"></div>
+    <div class="anim" style="--i:0"><span class="tag">高考英语 · 语法专项（第18节）</span></div>
+    <h1 class="anim" style="--i:1">状语<span class="hl">从句</span></h1>
+    <p class="sub anim" style="--i:2">时间 · 条件 · 让步 · 原因 · 目的 · 结果 · 比较 · 方式 · 地点 —— 九大从句，一网打尽</p>
+    <div class="meta anim" style="--i:3">
+      <span>板块：<b>语法 · 状语从句</b></span>
+      <span>重点：<b>连词辨析 + 主将从现 + 倒装</b></span>
+    </div>
+  </section>
+
+  <!-- 2 导读 -->
+  <section class="slide" data-title="本章导读" data-sec="导读">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">导读</span><h2>状语从句是什么</h2><span class="en">Adverbial Clause</span></div>
+    <p class="anim" style="--i:1;font-size:15px;color:#5c564f;line-height:1.75">状语从句在句中起<b class="gold">副词</b>的作用，修饰主句的谓语动词、形容词或副词，说明<b>时间、地点、原因、条件、让步、目的、结果、比较、方式</b>等。它由<b class="gold">从属连词</b>引导，从句可放在主句<b>之前或之后</b>；放在主句之前时，常用<b>逗号</b>与主句隔开。</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card anim" style="--i:2;--pc:#8a9aa8"><span class="num">时间</span><h4>when / while / as<br>before / since / until</h4><div class="cn">注意「主将从现」与倒装</div></div>
+      <div class="card anim" style="--i:3;--pc:#c2a18b"><span class="num">条件</span><h4>if / unless<br>as long as / in case</h4><div class="cn">真实条件句同样「主将从现」</div></div>
+      <div class="card anim" style="--i:4;--pc:#9aa98d"><span class="num">让步</span><h4>though / even if<br>as / no matter wh-</h4><div class="cn">as 要倒装，不与 but 连用</div></div>
+      <div class="card anim" style="--i:5;--pc:#b99c6a"><span class="num">原因</span><h4>because / since<br>as / for / in that</h4><div class="cn">because 不与 so 连用</div></div>
+      <div class="card anim" style="--i:6;--pc:#a49bb0"><span class="num">目的 / 结果</span><h4>so that / in order that<br>so…that / such…that</h4><div class="cn">目的带情态动词，结果不带</div></div>
+      <div class="card anim" style="--i:7;--pc:#c09892"><span class="num">比较 / 方式 / 地点</span><h4>as…as / than<br>as if / where</h4><div class="cn">the more…the more · 虚拟语气</div></div>
+    </div>
+    <div class="formula anim" style="--i:8;--pc:#8a9aa8"><span class="fb">例句</span><b>When</b> he comes back, I will tell him the news. 他回来时，我会告诉他这个消息。</div>
+    <div class="note anim" style="--i:9;margin-top:16px">
+      <span class="ico">🧭</span>
+      <div><b>判断抓手：</b>一看<b class="gold">连词含义</b>（表什么逻辑关系），二看<b class="gold">时态搭配</b>（时间/条件从句用一般现在时代替将来时），三看<b class="gold">是否倒装</b>（no sooner…than / hardly…when / as 让步 / not until）。</div>
+    </div>
+  </section>
+
+  <!-- 3 考点1 九大类总览 -->
+  <section class="slide" data-title="九大类总览" data-sec="考点1 · 总览">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点1</span><h2>九大类状语从句 · 总览表</h2><span class="en">Nine Types</span></div>
+    <table class="anim" style="--i:1">
+      <tr><th style="width:92px">类别</th><th style="width:300px">常用连词</th><th>一句话记忆</th></tr>
+      <tr><td><b>时间</b></td><td class="en">when, while, as, before, after, since, until/till, as soon as, the moment, no sooner…than, hardly…when</td><td class="cn">when 点、while 段、as 伴随/随着；一…就… 常倒装</td></tr>
+      <tr><td><b>地点</b></td><td class="en">where, wherever</td><td class="cn">where 表具体地点，wherever 表「无论何地」</td></tr>
+      <tr><td><b>原因</b></td><td class="en">because, since, as, for, now that, in that</td><td class="cn">because 直接且可强调；since/as 表已知；for 只补充说明</td></tr>
+      <tr><td><b>条件</b></td><td class="en">if, unless, as long as, so long as, in case, on condition that, provided that, suppose/supposing</td><td class="cn">unless＝if…not；真实条件句用一般现在时代替将来</td></tr>
+      <tr><td><b>让步</b></td><td class="en">though, although, even if, even though, while, as, no matter + wh-, wh-ever, whether…or not</td><td class="cn">不与 but 连用；as 让步要倒装</td></tr>
+      <tr><td><b>目的</b></td><td class="en">so that, in order that, in case, for fear that, lest</td><td class="cn">常配 can/could/may/might；in case 表「以免」</td></tr>
+      <tr><td><b>结果</b></td><td class="en">so…that, such…that, so that</td><td class="cn">so 后接 adj/adv，such 后接名词</td></tr>
+      <tr><td><b>比较</b></td><td class="en">as…as, not so/as…as, than, the more…the more</td><td class="cn">同级、差级、越…越… 三套结构</td></tr>
+      <tr><td><b>方式</b></td><td class="en">as, just as, as if, as though</td><td class="cn">as if / as though 后可用虚拟语气</td></tr>
+    </table>
+    <div class="tip anim" style="--i:2">
+      <span>💡</span>
+      <div><b>口诀：</b>「<b class="gold">时、地、因、条、让、目、结、比、方</b>」—— 九个字记住九大类。考试最常见的是<b>时间、条件、让步、原因</b>四类，先吃透它们。</div>
+    </div>
+  </section>
+
+  <!-- 4 考点2 时间 when/while/as -->
+  <section class="slide" data-title="when / while / as" data-sec="考点2 · 时间">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点2 · 时间</span><h2>when / while / as 的区别</h2><span class="en">when vs while vs as</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#8a9aa8"><span class="num">when</span><h4>时间点 / 时间段 · 「突然」</h4><div class="eg">从句动词可是<b>瞬时</b>也可是<b>延续</b>。<br>When I arrived, he was reading.<br>I was about to leave <b>when</b> it began to rain. <span style="color:var(--muted)">（就在这时）</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#8a9aa8"><span class="num">while</span><h4>时间段 · 进行 · 「虽然/然而」</h4><div class="eg">从句动词须是<b>延续性</b>，常与进行时连用。<br>While I was reading, the phone rang.<br><b>While</b> he is young, he knows a lot. <span style="color:var(--muted)">（虽然）</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#8a9aa8"><span class="num">as</span><h4>「一边…一边」 · 「随着」</h4><div class="eg">强调两个动作<b>同时</b>进行或<b>伴随</b>变化。<br>He sang <b>as</b> he walked.<br><b>As</b> time went by, we became good friends.</div></div>
+    </div>
+    <div class="warn anim" style="--i:4">
+      <span>⚠️</span>
+      <div><b>易错点：</b><b class="red">while 引导的从句动词必须能持续</b>（不能说 while he arrived）；而 <b class="gold">when</b> 既可以接点也可以接段，最万能。<b class="gold">as</b> 强调「随着、一边…一边」，常译成「正当…之时」。</div>
+    </div>
+    <div class="formula anim" style="--i:5;--pc:#8a9aa8"><span class="fb">结构</span>be doing / be about to do … <b>when</b> … 「正在…/正要做…，就在这时（突然）…」</div>
+  </section>
+
+  <!-- 5 考点3 时间 before/after/since/until -->
+  <section class="slide" data-title="before / after / since / until" data-sec="考点2 · 时间">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点2 · 时间</span><h2>before / after / since / until</h2><span class="en">Time Conjunctions</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">before · after</div>
+        <div class="en-ref">It won't be long <b>before</b> we meet again. <span style="color:var(--muted)">不久我们就会再见面。</span></div>
+        <div class="en-ref">It was not long <b>before</b> he realized his mistake. <span style="color:var(--muted)">不久他就认识到了错误。</span></div>
+        <div class="ana">before 可译「还没来得及…就」「……之后才」。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">since — 主句用完成时</div>
+        <div class="en-ref">It <b>is / has been</b> three years <b>since</b> he joined the army.</div>
+        <div class="en-ref">Great changes have taken place <b>since</b> he left.</div>
+        <div class="ana"><b class="gold">since 从句一律用一般过去时</b>；主句用现在完成时。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">until / till — 肯定句</div>
+        <div class="en-ref">I waited <b>until</b> he came back. <span style="color:var(--muted)">我一直等到他回来。</span></div>
+        <div class="ana">肯定句要求主句动词<b>能持续</b>（wait / work / stay…），译「直到…为止」。</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="lead">not…until — 否定句</div>
+        <div class="en-ref">He <b>didn't</b> go to bed <b>until</b> his mother came back.</div>
+        <div class="ana">否定句译「直到…才」。可倒装、可强调：<br><b>Not until</b> his mother came back <b>did he</b> go to bed.<br><b>It was not until</b> his mother came back <b>that</b> he went to bed.</div>
+      </div>
+    </div>
+    <div class="note anim" style="--i:5">
+      <span class="ico">🔑</span>
+      <div><b>三大公式：</b>① <b class="gold">It is/has been + 时间 + since</b>（since 从句用过去时）；② <b class="gold">It was not long before…</b>（不久就…）；③ <b class="gold">not…until</b>（直到…才），倒装时 <b class="red">Not until 提前、主句部分倒装</b>，强调句用 <b class="red">It was not until…that…</b>。</div>
+    </div>
+  </section>
+
+  <!-- 6 考点4 一...就... -->
+  <section class="slide" data-title="一…就… 与倒装" data-sec="考点2 · 时间">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点2 · 时间</span><h2>「一…就…」的多种表达</h2><span class="en">as soon as / no sooner…than</span></div>
+    <div class="grid g2">
+      <div class="anim" style="--i:1">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">普通式（不倒装）</p>
+        <table>
+          <tr><th>连词</th><th>例句</th></tr>
+          <tr><td class="en">as soon as</td><td class="en">I'll tell him <b>as soon as</b> he comes back.</td></tr>
+          <tr><td class="en">the moment / the minute / the instant</td><td class="en"><b>The moment</b> I saw him, I recognized him.</td></tr>
+          <tr><td class="en">immediately / directly / instantly</td><td class="en">I came <b>immediately</b> I heard the news.</td></tr>
+        </table>
+        <div class="tip" style="margin-top:10px"><span>💡</span><div><b>the moment / the minute / immediately / directly</b> 等名词或副词，本身可当连词用，引导时间状语从句。</div></div>
+      </div>
+      <div class="anim" style="--i:2">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">倒装式（主句过去完成时 + 部分倒装）</p>
+        <div class="ex" style="margin-top:0">
+          <div class="lead">no sooner … than</div>
+          <div class="en-ref"><b>No sooner had</b> he arrived <b>than</b> it began to rain.</div>
+          <div class="ana">＝ He had no sooner arrived than it began to rain.</div>
+        </div>
+        <div class="ex">
+          <div class="lead">hardly … when</div>
+          <div class="en-ref"><b>Hardly had</b> he arrived <b>when</b> it began to rain.</div>
+          <div class="ana">＝ He had hardly arrived when it began to rain.</div>
+        </div>
+        <div class="ex">
+          <div class="lead">scarcely … when</div>
+          <div class="en-ref"><b>Scarcely had</b> he arrived <b>when</b> it began to rain.</div>
+        </div>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:3">
+      <span>⚠️</span>
+      <div><b>倒装口诀：</b><b class="red">no sooner…than，hardly/scarcely…when</b> —— 搭配不能混。倒装发生在<b class="red">主句</b>：把 <b>had</b> 提到主语之前（<b>No sooner had he arrived than…</b>），而 than / when 后面<b>不倒装</b>。</div>
+    </div>
+  </section>
+
+  <!-- 7 考点5 条件 -->
+  <section class="slide" data-title="条件状语从句" data-sec="考点3 · 条件">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c2a18b">考点3</span><h2>条件状语从句</h2><span class="en">Conditional Clauses</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#c2a18b"><span class="num">if</span><h4>如果</h4><div class="eg">If it rains tomorrow, we'll stay at home.<br><span style="color:var(--muted)">主句将来时，if 从句用一般现在时。</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#c2a18b"><span class="num">unless</span><h4>除非（＝ if…not）</h4><div class="eg">You won't pass the exam <b>unless</b> you work hard.<br><span style="color:var(--muted)">＝ if you don't work hard</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#c2a18b"><span class="num">as long as</span><h4>只要</h4><div class="eg"><b>As long as</b> you keep trying, you'll succeed.<br><span style="color:var(--muted)">＝ so long as</span></div></div>
+      <div class="card anim" style="--i:4;--pc:#c2a18b"><span class="num">in case</span><h4>万一 / 以防</h4><div class="eg">Take an umbrella <b>in case</b> it rains.<br><span style="color:var(--muted)">（也表目的「以免」）</span></div></div>
+      <div class="card anim" style="--i:5;--pc:#c2a18b"><span class="num">on condition that</span><h4>条件是</h4><div class="eg">I'll lend you the book <b>on condition that</b> you return it on time.</div></div>
+      <div class="card anim" style="--i:6;--pc:#c2a18b"><span class="num">provided / suppose</span><h4>假如 / 倘若</h4><div class="eg"><b>Provided (that)</b> you agree, we'll start now.<br><b>Suppose / Supposing</b> it rains, what shall we do?</div></div>
+    </div>
+    <div class="warn anim" style="--i:7">
+      <span>⚠️</span>
+      <div><b>两点提醒：</b>① 真实条件句遵循<b class="gold">「主将从现」</b>——主句用一般将来时，if/unless 从句用<b>一般现在时</b>代替将来时（不说 if it <b class="red">will</b> rain）。② <b class="gold">unless</b> 只能用于<b>真实条件</b>，虚拟条件句中不能替换 if…not。</div>
+    </div>
+  </section>
+
+  <!-- 8 考点6 让步 though/although/even if/while -->
+  <section class="slide" data-title="让步：though/although 等" data-sec="考点4 · 让步">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点4 · 让步</span><h2>让步状语从句（一）</h2><span class="en">though / although / even if</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#9aa98d"><span class="num">though / although</span><h4>虽然 · 尽管</h4><div class="eg">Though he is old, he works hard.<br><span style="color:var(--muted)">＝ Old though he is, he works hard.</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#9aa98d"><span class="num">even if / even though</span><h4>即使 · 纵然</h4><div class="eg"><b>Even if</b> it rains, we'll go.<br><span style="color:var(--muted)">语气比 though 更强。</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#9aa98d"><span class="num">while</span><h4>虽然 · 然而（句首）</h4><div class="eg"><b>While</b> I understand your point, I don't agree.<br><span style="color:var(--muted)">对比：while 也可表时间「当…」。</span></div></div>
+    </div>
+    <div class="warn anim" style="--i:4">
+      <span>⚠️</span>
+      <div><b>最大陷阱：</b><b class="red">though/although 不能与 but 连用</b>（两者都是「虽然…但是」的连接词，用一个即可），但可以与 <b class="gold">yet / still</b> 连用。<b class="red">even if</b> 表假设（即使），<b class="gold">even though</b> 表事实（尽管），语气都强于 though。</div>
+    </div>
+  </section>
+
+  <!-- 9 考点7 让步 as倒装/no matter/wh-ever -->
+  <section class="slide" data-title="让步：as 倒装 / no matter" data-sec="考点4 · 让步">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点4 · 让步</span><h2>让步状语从句（二）</h2><span class="en">as-inversion / no matter</span></div>
+    <div class="grid g2">
+      <div class="anim" style="--i:1">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">as 引导让步 → 表语 / 状语 / 动词提前</p>
+        <div class="ex" style="margin-top:0"><div class="en-ref"><b>Child</b> as he is, he knows a lot.</div><div class="ana">名词提前<b>不带冠词</b>（不说 a child as he is）。</div></div>
+        <div class="ex"><div class="en-ref"><b>Try</b> as he might, he couldn't open the door.</div><div class="ana">动词原形 + as + 主语 + 情态动词。</div></div>
+        <div class="ex"><div class="en-ref"><b>Hard</b> as he worked, he failed.</div><div class="ana">副词/形容词提前。</div></div>
+        <div class="tip" style="margin-top:10px"><span>💡</span><div><b>though</b> 也能这样倒装（Old though he is…），但 <b class="gold">although 不能倒装</b>。</div></div>
+      </div>
+      <div class="anim" style="--i:2">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">no matter + wh- ＝ wh-ever</p>
+        <div class="ex" style="margin-top:0"><div class="en-ref"><b>However</b> difficult it is, I won't give up.</div><div class="ana">＝ <b>No matter how</b> difficult it is…</div></div>
+        <div class="ex"><div class="en-ref"><b>Whatever</b> you say, I won't change my mind.</div><div class="ana">＝ <b>No matter what</b> you say…</div></div>
+        <div class="ex"><div class="en-ref"><b>Whether</b> you like it <b>or not</b>, you have to do it.</div><div class="ana">whether…or (not) 也表让步「无论是否」。</div></div>
+        <div class="wordlist" style="margin-top:10px"><b>wh-ever 家族：</b>whatever · whoever · whichever · whenever · wherever · however（= no matter + 对应疑问词）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 考点8 原因 -->
+  <section class="slide" data-title="原因状语从句" data-sec="考点5 · 原因">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">考点5</span><h2>原因状语从句</h2><span class="en">Reason Clauses</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#b99c6a"><span class="num">because</span><h4>因为（直接原因）</h4><div class="eg">He didn't come <b>because</b> he was ill.<br><span style="color:var(--muted)">回答 why；可强调 It is because…</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#b99c6a"><span class="num">since / now that</span><h4>既然（双方已知）</h4><div class="eg"><b>Since</b> everyone is here, let's begin.<br><b>Now that</b> you've finished, you can go.</div></div>
+      <div class="card anim" style="--i:3;--pc:#b99c6a"><span class="num">as</span><h4>由于（附带说明）</h4><div class="eg"><b>As</b> it was raining, we stayed at home.<br><span style="color:var(--muted)">语气比 because 弱，多放句首。</span></div></div>
+      <div class="card anim" style="--i:4;--pc:#b99c6a"><span class="num">for</span><h4>因为（补充说明）</h4><div class="eg">I can't help you now, <b>for</b> I'm busy.<br><span style="color:var(--muted)">并列连词，不放句首。</span></div></div>
+      <div class="card anim" style="--i:5;--pc:#b99c6a"><span class="num">in that</span><h4>在于 / 因为</h4><div class="eg">The plan is good <b>in that</b> it is practical.<br><span style="color:var(--muted)">书面语，表「在某方面」。</span></div></div>
+    </div>
+    <div class="warn anim" style="--i:6">
+      <span>⚠️</span>
+      <div><b>易错：</b><b class="red">because 不能与 so 连用</b>（用了 because 就不再用 so）。语气的强弱：<b class="gold">because</b> &gt; <b class="gold">since / as / now that</b> &gt; <b class="gold">for</b>。回答 why、或用强调句强调原因时，<b>只能用 because</b>。</div>
+    </div>
+  </section>
+
+  <!-- 11 考点9 目的 -->
+  <section class="slide" data-title="目的状语从句" data-sec="考点6 · 目的与结果">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#a49bb0">考点6</span><h2>目的状语从句</h2><span class="en">Purpose Clauses</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">so that / in order that — 以便</div>
+        <div class="en-ref">He got up early <b>so that</b> he could catch the bus.</div>
+        <div class="en-ref">Speak louder <b>in order that</b> everyone may hear you.</div>
+        <div class="ana"><b class="gold">从句里常有 can / could / may / might / will / would</b> 等情态动词。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">in case — 以免 / 以防（+ should）</div>
+        <div class="en-ref">I'll leave a note <b>in case</b> he should forget.</div>
+        <div class="ana">也表条件「万一」；从句常带 <b>should</b>。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">for fear that — 生怕 / 以免</div>
+        <div class="en-ref">He walked slowly <b>for fear that</b> he should slip.</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="lead">lest — 以免（+ should / 原形）</div>
+        <div class="en-ref">Take an umbrella <b>lest</b> you (should) get wet.</div>
+        <div class="ana">lest 是文言词，从句常用 <b>should + 动词原形</b>（should 可省略）。</div>
+      </div>
+    </div>
+    <div class="tip anim" style="--i:5">
+      <span>💡</span>
+      <div><b>目的 vs 结果：</b>从句里带<b class="gold">情态动词</b>的通常是<b>目的</b>（so that…<b>can</b>…）；没有情态动词、表示「确实发生了」的通常是<b>结果</b>。试比较：He studied hard so that he <b>could</b> pass.（目的）／ He studied hard, so that he <b>passed</b>.（结果）</div>
+    </div>
+  </section>
+
+  <!-- 12 考点10 结果 -->
+  <section class="slide" data-title="结果状语从句" data-sec="考点6 · 目的与结果">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#a49bb0">考点6</span><h2>结果状语从句：so…that / such…that</h2><span class="en">Result Clauses</span></div>
+    <div class="grid g2">
+      <div class="anim" style="--i:1">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">so … that（so 后接形容词 / 副词）</p>
+        <div class="ex" style="margin-top:0"><div class="en-ref">He ran <b>so</b> fast <b>that</b> I couldn't catch him.</div></div>
+        <div class="ex"><div class="en-ref">It is <b>so fine</b> a day <b>that</b> we all went out.</div><div class="ana">so + adj + a/an + 单数名词 + that。</div></div>
+        <div class="ex"><div class="en-ref">There were <b>so many</b> people <b>that</b> we couldn't get in.</div><div class="ana">so many / much / few / little + 名词。</div></div>
+      </div>
+      <div class="anim" style="--i:2">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">such … that（such 后接名词）</p>
+        <div class="ex" style="margin-top:0"><div class="en-ref">It was <b>such</b> a fine day <b>that</b> we all went out.</div><div class="ana">＝ so fine a day that…（两种说法同义）。</div></div>
+        <div class="ex"><div class="en-ref">They are <b>such</b> kind people <b>that</b> everyone likes them.</div></div>
+        <div class="ex"><div class="en-ref">It was <b>such</b> bad weather <b>that</b> we stayed in.</div><div class="ana">such + 不可数名词。</div></div>
+      </div>
+    </div>
+    <div class="formula anim" style="--i:3;--pc:#a49bb0"><span class="fb">公式</span>so + adj/adv + that · such + (a/an) + adj + n + that · so + adj + a/an + 单数名词 + that（＝ such a/an + adj + 单数名词 + that）</div>
+    <div class="tip anim" style="--i:4">
+      <span>💡</span>
+      <div><b>判定口诀：</b>that 前面是<b class="gold">光秃秃的形容词/副词</b>用 <b>so</b>；that 前面有<b class="gold">名词</b>用 <b>such</b>；但 <b class="gold">many/much/few/little</b> 前面一律用 <b>so</b>。</div>
+    </div>
+  </section>
+
+  <!-- 13 考点11 比较 -->
+  <section class="slide" data-title="比较状语从句" data-sec="考点7 · 比较与方式">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">考点7</span><h2>比较状语从句</h2><span class="en">Comparison Clauses</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#c09892"><span class="num">as … as</span><h4>和…一样（同级）</h4><div class="eg">He is <b>as</b> tall <b>as</b> I (am).<br>She runs <b>as</b> fast <b>as</b> a deer.</div></div>
+      <div class="card anim" style="--i:2;--pc:#c09892"><span class="num">not so/as … as</span><h4>不如…（否定）</h4><div class="eg">He is <b>not so</b> careful <b>as</b> his brother.<br><span style="color:var(--muted)">＝ less careful than</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#c09892"><span class="num">than</span><h4>比…（差级）</h4><div class="eg">He runs faster <b>than</b> I (do).<br>It is more difficult <b>than</b> I expected.</div></div>
+      <div class="card anim" style="--i:4;--pc:#c09892"><span class="num">the more … the more</span><h4>越…就越…</h4><div class="eg"><b>The more</b> you read, <b>the more</b> you know.<br><b>The sooner</b>, <b>the better</b>. <span style="color:var(--muted)">越早越好。</span></div></div>
+    </div>
+    <div class="note anim" style="--i:5">
+      <span class="ico">🔑</span>
+      <div><b>结构：</b>「<b class="gold">the + 比较级, the + 比较级</b>」中，前者是从句（越…），后者是主句（就越…）；两个 the 都不可少。比较状语从句常<b>省略</b>与主句重复的成分（He is as tall as I <b>am</b>）。</div>
+    </div>
+  </section>
+
+  <!-- 14 考点12 方式 -->
+  <section class="slide" data-title="方式状语从句" data-sec="考点7 · 比较与方式">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">考点7</span><h2>方式状语从句</h2><span class="en">Manner Clauses</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">as / just as — 正如 / 按照</div>
+        <div class="en-ref">Do <b>as</b> I told you.</div>
+        <div class="en-ref">Leave the room <b>as</b> it is.</div>
+        <div class="ana">as 表「按照…的方式」。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">as if / as though — 好像（虚拟语气）</div>
+        <div class="en-ref">He talks <b>as if</b> he knew everything.</div>
+        <div class="ana"><b class="gold">与事实相反 → 用虚拟语气</b>：从句用过去时（对现在）、过去完成时（对过去）。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="en-ref">He talks <b>as if</b> he <b>were</b> a scientist.</div>
+        <div class="ana">他不是科学家（对现在虚拟）→ were。</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="en-ref">He looks <b>as if</b> he <b>had seen</b> a ghost.</div>
+        <div class="ana">当时像见了鬼（对过去虚拟）→ had seen。</div>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:5">
+      <span>⚠️</span>
+      <div><b>注意：</b>as if / as though 后面<b class="gold">若确有其事，也可用陈述语气</b>（It looks as if it is going to rain. 真的要下雨）；只有当描述<b class="red">与事实不符</b>时，才用虚拟语气。</div>
+    </div>
+  </section>
+
+  <!-- 15 考点13 地点 -->
+  <section class="slide" data-title="地点状语从句" data-sec="考点8 · 地点">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点8</span><h2>地点状语从句</h2><span class="en">Place Clauses</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">where — 在…的地方</div>
+        <div class="en-ref"><b>Where</b> there is a will, there is a way. <span style="color:var(--muted)">有志者，事竟成。</span></div>
+        <div class="en-ref">Stay <b>where</b> you are. <span style="color:var(--muted)">待在原地。</span></div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">wherever — 无论何处</div>
+        <div class="en-ref">Sit <b>wherever</b> you like.</div>
+        <div class="en-ref"><b>Wherever</b> he goes, he carries a book.</div>
+      </div>
+    </div>
+    <div class="tip anim" style="--i:3">
+      <span>💡</span>
+      <div><b>与定语从句的区别：</b>状语从句里 where 前面<b class="gold">没有先行词</b>（Stay where you are）；定语从句里 where 前面<b class="gold">有先行词</b>（the place where…）。看到 where 先判断前面有没有被修饰的名词。</div>
+    </div>
+  </section>
+
+  <!-- 16 专项练习 I 单项选择 -->
+  <section class="slide scroll" data-title="单项选择" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 I</span><h2>单项选择（10 题）</h2><span class="en">Multiple Choice</span></div>
+    <div class="grid g2" style="gap:10px">
+      <div class="mc anim" style="--i:1"><div class="q"><span class="qn">1.</span>______ the Internet is of great help, I don't think it's a good idea to spend too much time on it.</div><div class="opts"><span>A. If</span><span>B. While</span><span>C. Because</span><span>D. As</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">B</span><div class="mark">while 表「虽然」：虽然网络很有用，但……</div></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q"><span class="qn">2.</span>You will succeed in the end ______ you give up halfway.</div><div class="opts"><span>A. even if</span><span>B. as though</span><span>C. as long as</span><span>D. unless</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">unless 除非：除非你半途放弃，否则终会成功。</div></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q"><span class="qn">3.</span>He had no sooner finished his speech ______ the students started cheering.</div><div class="opts"><span>A. since</span><span>B. as</span><span>C. when</span><span>D. than</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">no sooner … than 固定搭配。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q"><span class="qn">4.</span>______ we don't stop climate change, many animals and plants will be gone.</div><div class="opts"><span>A. If</span><span>B. Unless</span><span>C. Although</span><span>D. Because</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">B</span><div class="mark">unless 除非：除非阻止气候变化，否则……</div></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q"><span class="qn">5.</span>______ difficult the task may be, we will try our best to complete it.</div><div class="opts"><span>A. However</span><span>B. Whatever</span><span>C. Whichever</span><span>D. Whenever</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">However + 形容词/副词 = no matter how。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q"><span class="qn">6.</span>It was not until midnight ______ they reached the camp site.</div><div class="opts"><span>A. that</span><span>B. when</span><span>C. while</span><span>D. as</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">It was not until … that … 强调句，用 that。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q"><span class="qn">7.</span>______ you have seen both fighters, ______ will win?</div><div class="opts"><span>A. Since; do you think who</span><span>B. As; who do you think</span><span>C. When; whoever</span><span>D. Since; who do you think</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">since 既然；who do you think 为插入语结构。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q"><span class="qn">8.</span>______ he has limited technical knowledge, the old worker has a lot of experience.</div><div class="opts"><span>A. Since</span><span>B. Unless</span><span>C. As</span><span>D. Although</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">although 虽然：虽技术知识有限，但经验丰富。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q"><span class="qn">9.</span>Leave your key with your neighbor ______ you lock yourself out one day.</div><div class="opts"><span>A. in case</span><span>B. even if</span><span>C. as long as</span><span>D. as if</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">in case 万一：万一某天把自己锁在外面。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q"><span class="qn">10.</span>The little boy won't go to sleep ______ his mother tells him a story.</div><div class="opts"><span>A. or</span><span>B. unless</span><span>C. but</span><span>D. whether</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">B</span><div class="mark">unless 除非：除非妈妈讲故事，否则不睡觉。</div></div></details></div>
+    </div>
+  </section>
+
+  <!-- 17 专项练习 II 语法填空 -->
+  <section class="slide scroll" data-title="语法填空" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 II</span><h2>语法填空（比较 a / b 两组）</h2><span class="en">Fill in the Blank</span></div>
+    <div class="grid g2" style="gap:9px">
+      <div class="mc anim" style="--i:1"><div class="q">1a. ______ you try again, you will succeed.<br>1b. ______ you try again, you will never succeed.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">1a. If 1b. Unless</span><div class="mark">If 如果；Unless 除非（＝ if…not）。</div></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q">2a. It is five years ______ we last met.<br>2b. It was five years ago ______ we last met.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">2a. since 2b. that</span><div class="mark">a 是 since 时间状语从句；b 是 It was…that 强调句。</div></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q">3a. He got up early ______ he could catch the first bus.<br>3b. He got up ______ early that he caught the first bus.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">3a. so that 3b. so</span><div class="mark">a 目的（带 could）；b 结果 so…that。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q">4a. ______ he is very old, he still works hard.<br>4b. ______ he is very old, he can't work any longer.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">4a. Although/Though 4b. Because/Since</span><div class="mark">a 让步（却仍工作）；b 原因（所以不能工作）。</div></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q">5a. He was writing ______ I was reading.<br>5b. He had left ______ I arrived.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">5a. while 5b. when</span><div class="mark">a 两个持续动作同时 → while；b 瞬时动作 → when。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q">6a. ______ it rains tomorrow, we'll stay at home.<br>6b. ______ it rains tomorrow, we'll still go out.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">6a. If 6b. Even if/Even though</span><div class="mark">a 条件；b 让步「即使」。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q">7a. ______ he is a child, he knows a lot.<br>7b. ______ he is a child, he can't do the work.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">7a. Though/Although 7b. Because/Since</span><div class="mark">a 让步（虽小却懂）；b 原因（因小而不能）。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q">8a. He speaks ______ he were a native speaker.<br>8b. Do ______ I told you.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">8a. as if/as though 8b. as</span><div class="mark">a 好像（虚拟 were）；b 按照。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q">9a. ______ there is a will, there is a way.<br>9b. ______ you go, I'll go with you.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">9a. Where 9b. Wherever</span><div class="mark">a 在…的地方；b 无论何地。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q">10a. The more you practice, ______ you will speak.<br>10b. He is not ______ tall as his brother.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">10a. the better / the more fluently 10b. so / as</span><div class="mark">a the more…the more；b not so/as…as。</div></div></details></div>
+    </div>
+  </section>
+
+  <!-- 18 专项练习 III 语法改错 -->
+  <section class="slide scroll" data-title="语法改错" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 III</span><h2>语法改错（改出并纠正）</h2><span class="en">Error Correction</span></div>
+    <div class="grid g2" style="gap:8px">
+      <div class="mc anim" style="--i:1"><div class="q">1. Because he was ill, <b class="red">so</b> he didn't come.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">删去 so</span><div class="mark">because 与 so 不能连用。</div></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q">2. Although he was tired, <b class="red">but</b> he went on working.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">删去 but</span><div class="mark">although 与 but 不能连用。</div></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q">3. It is two years since he <b class="red">has joined</b> the army.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">has joined → joined</span><div class="mark">since 从句用一般过去时。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q">4. Not until he finished the work <b class="red">he went</b> home.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">he went → did he go</span><div class="mark">Not until 提前，主句部分倒装。</div></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q">5. No sooner <b class="red">he had arrived</b> than it began to rain.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">he had arrived → had he arrived</span><div class="mark">no sooner 提前，主句部分倒装。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q">6. He speaks English so <b class="red">fluent</b> that we all admire him.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">fluent → fluently</span><div class="mark">so 后接副词（修饰 speaks）。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q">7. It was <b class="red">so a</b> difficult problem that nobody could solve it.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">so a → such a</span><div class="mark">such a difficult problem。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q">8. Unless he <b class="red">will come</b>, I won't go.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">will come → comes</span><div class="mark">条件从句用一般现在时代替将来时。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q">9. I'll tell him the news as soon as he <b class="red">will come</b> back.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">will come → comes</span><div class="mark">时间从句用一般现在时代替将来时。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q">10. <b class="red">However</b> the problem is difficult, I'll solve it.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">However → However difficult</span><div class="mark">however 后必须接形容词/副词。</div></div></details></div>
+      <div class="mc anim" style="--i:11"><div class="q">11. It was not until midnight <b class="red">when</b> he came back.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">when → that</span><div class="mark">It was not until…that 强调句。</div></div></details></div>
+      <div class="mc anim" style="--i:12"><div class="q">12. She treats me as if I <b class="red">am</b> a stranger.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">am → were</span><div class="mark">as if 表与事实相反 → 虚拟语气。</div></div></details></div>
+    </div>
+  </section>
+
+  <!-- 19 专项练习 IV 语篇填空 -->
+  <section class="slide scroll" data-title="语篇填空" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 IV</span><h2>语篇填空（A / B 两篇）</h2><span class="en">Cloze</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">A 篇</div>
+        <div class="cn-src" style="font-size:14px">My grandfather is over eighty, <u>1</u> he is still full of energy. <u>2</u> he gets up early, he goes out for a walk <u>3</u> the weather is fine. He says that <u>4</u> there is a will, there is a way, and one can keep fit <u>5</u> one keeps moving. He never sits still <u>6</u> he is reading the newspaper. <u>7</u> old he is, he works as hard <u>8</u> a young man. I admire him <u>9</u> he sets a good example to us. I'll visit him <u>10</u> I have time.</div>
+        <details class="reveal"><summary><span class="caret">▸</span> 参考答案</summary><div class="ans"><span class="en">1 but/while 2 After 3 when 4 where 5 as long as 6 unless 7 However 8 as 9 because 10 whenever</span></div></details>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">B 篇</div>
+        <div class="cn-src" style="font-size:14px"><u>1</u> hard it is, we should never give up our dreams. <u>2</u> we keep trying, we will surely succeed <u>3</u> we don't lose heart. Many people fail <u>4</u> they stop too early, not <u>5</u> they lack ability. <u>6</u> a person is talented, he still needs to work hard. Work hard <u>7</u> you will not regret it. Just <u>8</u> the saying goes, "Rome was not built in a day." <u>9</u> you begin, it is never too late. Set a goal <u>10</u> you know where to go.</div>
+        <details class="reveal"><summary><span class="caret">▸</span> 参考答案</summary><div class="ans"><span class="en">1 However 2 As long as/If 3 as long as 4 because 5 because 6 Even if 7 so that 8 as 9 Whenever/However 10 so that</span></div></details>
+      </div>
+    </div>
+    <div class="tip anim" style="--i:3">
+      <span>💡</span>
+      <div><b>语篇填空套路：</b>先根据<b>句意</b>判断是哪种逻辑关系（时间/条件/让步/原因/目的/结果），再选对应连词；注意 <b class="gold">主将从现</b>（时间、条件从句不用将来时）和 <b class="gold">固定搭配</b>（no sooner…than、not until、as…as 等）。</div>
+    </div>
+  </section>
+
+  <!-- 20 小结 -->
+  <section class="slide" data-title="本章小结" data-sec="收尾">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">收尾</span><h2>本章小结</h2><span class="en">Summary</span></div>
+    <div class="grid g2">
+      <div class="sum-block anim" style="--i:1">
+        <h4><span class="dot" style="background:#8a9aa8"></span>时间 &amp; 条件（常考「主将从现」）</h4>
+        <ul>
+          <li><b>when</b> 点/段 · <b>while</b> 段 · <b>as</b> 伴随/随着。</li>
+          <li><b>no sooner…than / hardly…when</b> → 主句过去完成时 + 倒装。</li>
+          <li><b>not until</b> 倒装 / <b>It was not until…that</b> 强调。</li>
+          <li>时间、条件从句用<b>一般现在时</b>代替将来时。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:2">
+        <h4><span class="dot" style="background:#9aa98d"></span>让步（最易失分）</h4>
+        <ul>
+          <li><b>though/although</b> 不与 but 连用，可与 yet/still 连用。</li>
+          <li><b>as 让步</b> → 表语/状语/动词提前（名词不带冠词）。</li>
+          <li><b>no matter wh- ＝ wh-ever</b>；however 后接 adj/adv。</li>
+          <li><b>even if</b> 假设 · <b>even though</b> 事实 · <b>while</b> 表虽然。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:3">
+        <h4><span class="dot" style="background:#a49bb0"></span>目的 &amp; 结果 &amp; 原因</h4>
+        <ul>
+          <li>目的：so that / in order that + 情态动词。</li>
+          <li>结果：<b>so + adj/adv</b> that · <b>such + n</b> that。</li>
+          <li><b>so many/much/few/little</b> + 名词。</li>
+          <li>原因：<b>because</b>（直接、可强调）&gt; since/as &gt; for；不与 so 连用。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:4">
+        <h4><span class="dot" style="background:#c09892"></span>比较 &amp; 方式 &amp; 地点</h4>
+        <ul>
+          <li>比较：as…as / not so…as / than / <b>the more…the more</b>。</li>
+          <li>方式：as（按照）· <b>as if/as though</b>（可用虚拟）。</li>
+          <li>地点：<b>where</b>（有先行词是定语从句）· wherever。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:5">
+      <span>⚠️</span>
+      <div><b>最易失分的五处：</b>① because/although 与 so/but 连用；② 时间、条件从句误用将来时；③ no sooner…than / hardly…when 搭配与倒装；④ as 让步不倒装、名词多带冠词；⑤ however 后漏掉形容词/副词。</div>
+    </div>
+    <div class="motto anim" style="--i:6">
+      一看连词含义 · 二看时态搭配 · 三看是否倒装 —— <span>状语从句，九类一网打尽</span>
+    </div>
+  </section>
+
+</div>
+
+<div id="nav">
+  <button id="prev" aria-label="上一页" title="上一页 (←)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="counter"><b id="cur">1</b> / <span id="total">20</span></div>
+  <button id="next" aria-label="下一页" title="下一页 (→)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <button id="menuBtn" aria-label="目录" title="目录">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    <span>目录</span>
+  </button>
+  <button id="fs" aria-label="全屏" title="全屏 (F)">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+  </button>
+</div>
+<div id="hint">← → 翻页 · 空格下一页 · F 全屏 · 左侧手柄抽拉目录</div>
+
+<div id="drawerTab" title="打开目录">
+  <span class="darr">▸</span><span>目 录</span>
+</div>
+<div id="drawerOverlay">
+  <div id="drawerPanel">
+    <div class="dp-head">
+      <div class="k">目录</div>
+      <h3>状语从句</h3>
+      <div class="sub">九大类状语从句 · 连词辨析 · 主将从现 · 倒装</div>
+      <button class="close" id="drawerClose" aria-label="关闭">✕</button>
+    </div>
+    <div id="drawerList"></div>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const curEl = document.getElementById('cur');
+  const totalEl = document.getElementById('total');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const fsBtn = document.getElementById('fs');
+  const menuBtn = document.getElementById('menuBtn');
+  const drawerTab = document.getElementById('drawerTab');
+  const drawerClose = document.getElementById('drawerClose');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerList = document.getElementById('drawerList');
+  const progress = document.getElementById('progress');
+  let idx = 0;
+  totalEl.textContent = total;
+
+  const SEC_COLORS = {
+    '封面':'#b99c6a', '导读':'#b99c6a', '收尾':'#b99c6a',
+    '考点1 · 总览':'#8a9aa8', '考点2 · 时间':'#8a9aa8',
+    '考点3 · 条件':'#c2a18b', '考点4 · 让步':'#9aa98d',
+    '考点5 · 原因':'#b99c6a', '考点6 · 目的与结果':'#a49bb0',
+    '考点7 · 比较与方式':'#c09892', '考点8 · 地点':'#8a9aa8',
+    '专项练习':'#c09892'
+  };
+
+  (function buildMenu(){
+    const groups = [];
+    const map = {};
+    slides.forEach((s,i)=>{
+      const sec = s.dataset.sec || '其他';
+      const title = s.dataset.title || ('第'+(i+1)+'页');
+      if(!map[sec]){ map[sec] = {sec, items:[]}; groups.push(map[sec]); }
+      map[sec].items.push({title, i});
+    });
+    groups.forEach(g=>{
+      const h = document.createElement('div');
+      h.className = 'dp-sec';
+      const c = SEC_COLORS[g.sec] || '#8a8378';
+      h.innerHTML = '<span class="swatch" style="background:'+c+'"></span><span>'+g.sec+'</span>';
+      drawerList.appendChild(h);
+      g.items.forEach(it=>{
+        const b = document.createElement('button');
+        b.className = 'dp-item';
+        b.innerHTML = '<span class="n">'+ (it.i+1) +'</span><span>'+ it.title +'</span>';
+        b.addEventListener('click', ()=>{ go(it.i); closeDrawer(); });
+        drawerList.appendChild(b);
+      });
+    });
+  })();
+
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle('active', i===idx);
+      s.classList.toggle('prev', i<idx);
+    });
+    curEl.textContent = idx+1;
+    progress.style.width = ((idx+1)/total*100) + '%';
+    prevBtn.disabled = idx===0;
+    nextBtn.disabled = idx===total-1;
+    Array.from(drawerList.querySelectorAll('.dp-item')).forEach((b,i)=>{
+      b.classList.toggle('active', i===idx);
+    });
+  }
+  function go(n){ idx = Math.max(0, Math.min(total-1, n)); render(); }
+  function closeDrawer(){ drawerOverlay.classList.remove('open'); drawerTab.querySelector('.darr').textContent='▸'; }
+  function openDrawer(){ drawerOverlay.classList.add('open'); drawerTab.querySelector('.darr').textContent='◂'; }
+
+  prevBtn.addEventListener('click', ()=>go(idx-1));
+  nextBtn.addEventListener('click', ()=>go(idx+1));
+  menuBtn.addEventListener('click', openDrawer);
+  drawerTab.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', (e)=>{ if(e.target===drawerOverlay) closeDrawer(); });
+
+  document.addEventListener('keydown', (e)=>{
+    if(drawerOverlay.classList.contains('open')){
+      if(e.key==='Escape') closeDrawer();
+      return;
+    }
+    if(e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown'){ e.preventDefault(); go(idx+1); }
+    else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(idx-1); }
+    else if(e.key==='Home'){ go(0); }
+    else if(e.key==='End'){ go(total-1); }
+    else if(e.key==='m' || e.key==='M'){ openDrawer(); }
+    else if(e.key==='f' || e.key==='F'){
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else { document.documentElement.requestFullscreen(); }
+    }
+  });
+  fsBtn.addEventListener('click', ()=>{
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else { document.documentElement.requestFullscreen(); }
+  });
+  let touchX=null;
+  document.addEventListener('touchstart', e=>{ touchX=e.touches[0].clientX; });
+  document.addEventListener('touchend', e=>{
+    if(touchX===null) return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>50){ dx<0?go(idx+1):go(idx-1); }
+    touchX=null;
+  });
+  render();
+</script>
+</body>
+</html>
