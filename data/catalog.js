@@ -120,6 +120,11 @@ window.CATALOG = {
           title: "语法点补充课件",
           file: "courseware/语法点补充课件.html",
           added: "2026-11-06"
+        },
+        {
+          title: "定语从句课件",
+          file: "courseware/定语从句课件.html",
+          added: "2026-11-26"
         }
       ]
     },

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高考英语语法 · 定语从句</title>
+<style>
+  :root{
+    --ink:#46413b;
+    --muted:#8c857b;
+    --line:#e6ded1;
+    --bg:#f4efe6;
+    --paper:#fcf9f3;
+    --paper-2:#f6f0e6;
+    --ink-soft:#5c564f;
+
+    --clay:#c2a18b;  --clay-deep:#9c7d68;  --clay-bg:#f4ece6;   /* 限制/非限制、只能用that */
+    --sage:#9aa98d;  --sage-deep:#75856a;  --sage-bg:#eef1ea;   /* 关系副词、whose */
+    --blue:#8a9aa8;  --blue-deep:#647887;  --blue-bg:#edf1f3;   /* 关系代词、介词+which */
+    --lav:#a49bb0;   --lav-deep:#7d7390;   --lav-bg:#f0edf3;    /* 特殊形式 */
+    --rose:#c09892;  --rose-deep:#98706a;  --rose-bg:#f5ecea;   /* 真题精练 */
+
+    --gold:#b99c6a;  --gold-deep:#937a48;  --gold-bg:#f3ecdd;
+    --warn:#b48780;  --warn-deep:#966963;  --warn-bg:#f5e7e4;
+    --tip:#7e96a5;   --tip-bg:#edf1f3;
+
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:58px 44px 96px}
+  .slide{position:absolute;width:min(1200px,100%);max-height:100%;background:var(--paper);border-radius:22px;box-shadow:0 26px 60px -26px rgba(92,82,66,.34), 0 0 0 1px rgba(92,82,66,.05);padding:42px 52px;opacity:0;transform:translateX(42px);pointer-events:none;transition:opacity .45s ease, transform .45s ease;overflow:hidden;display:flex;flex-direction:column}
+  .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+  .slide.prev{transform:translateX(-42px)}
+  .slide.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .slide.scroll::-webkit-scrollbar{width:7px}
+  .slide.scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+  .slide.scroll::-webkit-scrollbar-track{background:transparent}
+  .slide.scroll .head{position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0 14px;margin-bottom:12px}
+  .slide .anim{opacity:0;transform:translateY(14px)}
+  .slide.active .anim{opacity:1;transform:none;transition:opacity .5s ease, transform .5s ease;transition-delay:calc(var(--i,0)*70ms + 60ms)}
+
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  .part-badge{font-size:13px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--pc,#8a8378);padding:6px 15px;border-radius:99px;white-space:nowrap}
+  .head h2{font-size:27px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+  .head .en{font-size:14px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+
+  .slide.cover{background:radial-gradient(900px 520px at 88% -10%, rgba(185,156,106,.30), transparent 60%),radial-gradient(720px 540px at -10% 112%, rgba(138,154,168,.34), transparent 55%),linear-gradient(135deg,#5f6f78 0%,#7b8a90 50%,#9aa98d 100%);color:#fff;justify-content:center}
+  .cover .brand-line{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#b99c6a,#c9b88f,#9aa98d,#8a9aa8,#a49bb0)}
+  .cover .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#eef1f3;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:7px 16px;border-radius:99px;margin-bottom:26px}
+  .cover h1{font-size:52px;font-weight:900;line-height:1.2;letter-spacing:.02em}
+  .cover h1 .hl{color:#e4d3ad}
+  .cover .sub{margin-top:18px;font-size:20px;color:#e7ebee;font-weight:500;line-height:1.7}
+  .cover .meta{margin-top:40px;display:flex;gap:28px;font-size:14px;color:#c9d3da;font-weight:600}
+  .cover .meta b{color:#fff}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:10px;font-size:15px;font-weight:800;color:#fff;background:var(--pc,#8a8378);margin-bottom:10px;padding:0 9px}
+  .card h4{font-size:18px;font-weight:800;margin-bottom:4px;color:var(--ink)}
+  .card .cn{font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.5}
+  .card .frm{font-size:16px;font-weight:800;color:var(--pc,#8a8378);margin-top:8px;letter-spacing:.02em;font-family:"SF Mono",ui-monospace,monospace}
+  .card .eg{font-size:13px;color:#6f6a62;margin-top:8px;line-height:1.6;word-break:break-all}
+  .card .eg b{color:#3f3b35;font-weight:700}
+
+  .key{color:var(--pc-deep,#937a48);font-weight:800}
+  .gold{color:var(--gold-deep);font-weight:800}
+  .red{color:var(--warn-deep);font-weight:800}
+
+  .ex{background:var(--paper-2);border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin-top:8px}
+  .ex + .ex{margin-top:12px}
+  .ex .lead{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ex .lead .pill{background:var(--gold-bg);color:var(--gold-deep)}
+  .cn-src{font-size:16px;font-weight:600;color:var(--ink);line-height:1.6}
+  .cn-src b{color:var(--gold-deep)}
+  .en-ref{font-size:15.5px;font-weight:700;color:var(--pc-deep,#5c7383);margin-top:8px;line-height:1.55;word-break:break-word}
+  .en-ref .mt{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--pc,#8a8378);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+  .ana{margin-top:9px;font-size:13.5px;color:#6f6a62;line-height:1.65}
+  .ana b{color:var(--gold-deep)}
+
+  .formula{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 15px;margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)}
+  .formula .fb{display:inline-block;background:var(--pc,#8a8378);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 9px;margin-right:8px}
+
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--gold-bg);border:1px solid #e6d8ba;border-left:4px solid var(--gold);border-radius:12px;padding:13px 17px;margin-top:14px;font-size:15px;line-height:1.65}
+  .note .ico{font-size:18px;line-height:1.4}
+  .note b{color:var(--gold-deep)}
+
+  .tip{display:flex;gap:10px;align-items:flex-start;background:var(--tip-bg);border:1px solid #d5e0e4;border-left:4px solid var(--tip);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--blue-deep)}
+  .tip b{color:var(--blue-deep)}
+
+  .warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid #ecd2cd;border-left:4px solid var(--warn);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--warn-deep)}
+  .warn b{color:var(--warn-deep)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .cols .ex{margin-top:0}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.05em;color:var(--muted);background:var(--paper-2);font-weight:700}
+  td .en{font-weight:700;color:#3f3b35}
+  td .cn{color:var(--muted);font-size:12.5px}
+  td b{color:var(--pc-deep,#5c7383)}
+
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--tip-bg);color:var(--blue-deep);margin-right:6px}
+
+  .wordlist{font-size:13.5px;color:#5c564f;line-height:1.9;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+  .wordlist b{color:var(--pc-deep,#5c7383)}
+
+  .sum-block{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--paper)}
+  .sum-block h4{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+  .sum-block .dot{width:10px;height:10px;border-radius:3px;background:var(--pc,#8a8378)}
+  .sum-block ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .sum-block li{font-size:13px;color:#5c564f;line-height:1.5}
+  .sum-block li b{color:var(--ink)}
+
+  .motto{margin-top:18px;text-align:center;font-size:18px;font-weight:800;color:var(--ink);background:var(--gold-bg);border:1px solid #e6d8ba;border-radius:14px;padding:16px}
+  .motto span{color:var(--warn-deep)}
+
+  .reveal{margin-top:9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .reveal summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--pc-deep,#5c7383);background:var(--paper-2);user-select:none}
+  .reveal summary::-webkit-details-marker{display:none}
+  .reveal summary .caret{display:inline-block;transition:transform .2s;font-size:11px}
+  .reveal[open] summary .caret{transform:rotate(90deg)}
+  .reveal .ans{padding:11px 14px 13px;border-top:1px dashed var(--line);font-size:14.5px}
+  .reveal .ans .en{font-weight:800;color:var(--pc-deep,#5c7383);line-height:1.6}
+  .reveal .ans .mark{margin-top:7px;font-size:13px;color:#6f6a62;line-height:1.6}
+  .reveal .ans .mark b{color:var(--gold-deep)}
+
+  /* 选择题紧凑样式 */
+  .mc{background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:10px}
+  .mc .q{font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
+  .mc .q .qn{color:var(--gold-deep);font-weight:800;margin-right:6px}
+  .mc .q u{text-decoration:none;border-bottom:2px solid var(--gold);color:var(--gold-deep);font-weight:700}
+  .mc .opts{display:flex;flex-wrap:wrap;gap:3px 20px;margin-top:7px}
+  .mc .opts span{font-size:13px;color:var(--muted);font-weight:600}
+  .mc details{margin-top:8px}
+
+  #nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:50;background:rgba(252,249,243,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 12px;box-shadow:0 12px 32px -14px rgba(92,82,66,.32)}
+  #nav button{border:none;background:var(--paper);border:1px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5c564f;transition:.15s}
+  #nav button:hover:not(:disabled){background:var(--paper-2);border-color:var(--gold);color:var(--gold-deep)}
+  #nav button:disabled{opacity:.35;cursor:default}
+  #nav .counter{font-size:14px;font-weight:700;color:#5c564f;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  #nav .counter b{color:var(--gold-deep);font-size:16px}
+  #nav #menuBtn{width:auto;border-radius:99px;padding:0 16px;font-size:13px;font-weight:700;gap:7px}
+  #progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#9aa98d,#8a9aa8,#c2a18b,#a49bb0);z-index:60;width:0;transition:width .35s ease}
+  #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:3px;font-size:12px;color:#b3ab9f;z-index:40;white-space:nowrap}
+
+  #drawerTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:80;cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px;padding:16px 10px;background:linear-gradient(180deg,#8a9aa8,#647887);color:#fff;border-radius:0 14px 14px 0;box-shadow:4px 8px 20px -8px rgba(92,82,66,.45);transition:padding .2s ease, box-shadow .2s ease;writing-mode:vertical-rl;letter-spacing:.3em;font-weight:800;font-size:14px}
+  #drawerTab:hover{padding:20px 11px;box-shadow:6px 12px 28px -8px rgba(92,82,66,.55)}
+  #drawerTab .darr{display:inline-block;transition:transform .25s ease;writing-mode:horizontal-tb;font-size:13px}
+
+  #drawerOverlay{position:fixed;inset:0;background:rgba(70,63,55,.34);backdrop-filter:blur(3px);z-index:85;opacity:0;pointer-events:none;transition:opacity .28s ease}
+  #drawerOverlay.open{opacity:1;pointer-events:auto}
+  #drawerPanel{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:var(--paper);box-shadow:24px 0 50px -30px rgba(92,82,66,.5);z-index:86;transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,.9,.3,1);display:flex;flex-direction:column}
+  #drawerOverlay.open #drawerPanel{transform:translateX(0)}
+  #drawerPanel .dp-head{padding:22px 22px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#8a9aa8 0%,#647887 100%);color:#fff}
+  #drawerPanel .dp-head .k{font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.8}
+  #drawerPanel .dp-head h3{font-size:19px;font-weight:800;margin-top:4px}
+  #drawerPanel .dp-head .sub{font-size:12px;opacity:.85;margin-top:3px}
+  #drawerPanel .dp-head .close{position:absolute;top:18px;right:18px;border:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;color:#fff;line-height:1}
+  #drawerPanel .dp-head .close:hover{background:rgba(255,255,255,.28)}
+  #drawerList{overflow-y:auto;padding:10px 14px 34px;flex:1}
+  .dp-sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:18px 6px 6px}
+  .dp-sec .swatch{width:9px;height:9px;border-radius:3px}
+  .dp-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border:none;background:transparent;border-radius:10px;cursor:pointer;font-size:14px;color:#4c4740;transition:.13s}
+  .dp-item:hover{background:var(--paper-2)}
+  .dp-item.active{background:var(--gold-bg);color:var(--gold-deep);font-weight:700}
+  .dp-item .n{font-size:12px;font-weight:800;color:#b3ab9f;min-width:22px;text-align:right}
+
+  @media (max-width:900px){
+    #stage{padding:18px 14px 88px}
+    .slide{padding:26px 22px;border-radius:15px}
+    .g2,.g3,.g4,.cols{grid-template-columns:1fr 1fr}
+    .head h2{font-size:21px}
+    .cover h1{font-size:34px}
+    .cover .sub{font-size:16px}
+    .cn-src{font-size:15px}
+    #drawerTab{padding:13px 8px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="stage">
+
+  <!-- 1 封面 -->
+  <section class="slide cover active" data-title="封面" data-sec="封面">
+    <div class="brand-line"></div>
+    <div class="anim" style="--i:0"><span class="tag">高考英语 · 语法专项（第17节）</span></div>
+    <h1 class="anim" style="--i:1">定语<span class="hl">从句</span></h1>
+    <p class="sub anim" style="--i:2">关系代词 · 关系副词 · 限制与非限制 —— 结合上海高考真题</p>
+    <div class="meta anim" style="--i:3">
+      <span>板块：<b>语法 · 定语从句</b></span>
+      <span>重点：<b>关系词选择 + 只能用 that</b></span>
+    </div>
+  </section>
+
+  <!-- 2 导读 -->
+  <section class="slide" data-title="本章导读" data-sec="导读">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">导读</span><h2>定语从句是什么</h2><span class="en">Attributive Clause</span></div>
+    <p class="anim" style="--i:1;font-size:15px;color:#5c564f;line-height:1.75">定语从句起<b class="gold">形容词</b>的作用，在句中修饰一个名词或代词。被修饰的名词/代词叫<b class="gold">先行词</b>；引导定语从句的词叫<b class="gold">关系词</b>，分<b>关系代词</b>和<b>关系副词</b>。关系词放在先行词与从句之间起连接作用，在从句中担当成分，并与先行词保持<b>数的一致</b>。</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card anim" style="--i:2;--pc:#8a9aa8"><span class="num">先行词</span><h4>被修饰的名词/代词</h4><div class="cn">关系词所修饰、所替代的对象</div></div>
+      <div class="card anim" style="--i:3;--pc:#c2a18b"><span class="num">关系代词</span><h4>who / whom / whose<br>that / which / as</h4><div class="cn">含义＝先行词的含义</div></div>
+      <div class="card anim" style="--i:4;--pc:#9aa98d"><span class="num">关系副词</span><h4>when / where / why</h4><div class="cn">含义＝介词 + 先行词的含义</div></div>
+    </div>
+    <div class="formula anim" style="--i:5;--pc:#8a9aa8"><span class="fb">例句</span>Here is the right book <b>that</b> I want to get. 这是我想要找的那本书。</div>
+    <div class="formula anim" style="--i:6;--pc:#9aa98d"><span class="fb">例句</span>This is the factory <b>where / in which</b> his father once worked. 这是他父亲曾经工作过的工厂。</div>
+    <div class="note anim" style="--i:7;margin-top:16px">
+      <span class="ico">🧭</span>
+      <div><b>选择关系词的抓手：</b>一看先行词指<b class="gold">人 / 物 / 时间 / 地点 / 原因</b>，二看从句里<b class="gold">缺什么成分</b>（主语 / 宾语 / 定语 / 状语）——成分决定用关系代词还是关系副词。</div>
+    </div>
+  </section>
+
+  <!-- 3 考点1 关系词总览 -->
+  <section class="slide" data-title="关系词总览" data-sec="考点1 · 关系词">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点1</span><h2>关系代词与关系副词 · 总览表</h2><span class="en">Relative Words</span></div>
+    <div class="grid g2">
+      <div class="anim" style="--i:1">
+        <div class="lead" style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px">关系代词（who / whom / whose / that / which / as）</div>
+        <table>
+          <tr><th>关系词</th><th>指代</th><th>担任成分</th><th>例句（节选）</th></tr>
+          <tr><td><b>who</b></td><td>人</td><td>主语/宾语/表语</td><td class="en">the man <b>who</b> is talking…</td></tr>
+          <tr><td><b>whom</b></td><td>人</td><td>宾语</td><td class="en">with <b>whom</b> I am working</td></tr>
+          <tr><td><b>whose</b></td><td>人/物</td><td>定语（所属）</td><td class="en">books <b>whose</b> topics…</td></tr>
+          <tr><td><b>that</b></td><td>人/物</td><td>主语/宾语/表语</td><td class="en">a machine <b>that</b> can fly</td></tr>
+          <tr><td><b>which</b></td><td>物</td><td>主语/宾语</td><td class="en">the book <b>(which)</b> I gave you</td></tr>
+          <tr><td><b>as</b></td><td>人/物</td><td>主语/宾语/表语</td><td class="en">such a person <b>as</b>…</td></tr>
+        </table>
+      </div>
+      <div class="anim" style="--i:2">
+        <div class="lead" style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px">关系副词（when / where / why）</div>
+        <table>
+          <tr><th>关系词</th><th>指代</th><th>担任成分</th><th>例句（节选）</th></tr>
+          <tr><td><b>when</b></td><td>时间</td><td>时间状语</td><td class="en">the day <b>when</b> we met</td></tr>
+          <tr><td><b>where</b></td><td>地点</td><td>地点状语</td><td class="en">the house <b>where</b> I was born</td></tr>
+          <tr><td><b>why</b></td><td>原因</td><td>原因状语</td><td class="en">the reason <b>why</b> he turned down…</td></tr>
+        </table>
+        <div class="tip anim" style="--i:3">
+          <span>💡</span>
+          <div><b>口诀：</b>关系副词＝<b>介词 + which</b>。<b>where</b>＝in/at which，<b>when</b>＝on/at which，<b>why</b>＝for which。它只作<b>状语</b>，不代替主语或宾语。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 考点1 关系代词精讲 -->
+  <section class="slide" data-title="关系代词精讲" data-sec="考点1 · 关系词">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点1</span><h2>关系代词 · 逐个精讲</h2><span class="en">Relative Pronouns</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#8a9aa8"><span class="num">who</span><h4>指人 · 主/宾/表</h4><div class="eg">Do you know the man <b>who</b> is talking with your mother?<br><span style="color:var(--muted)">你认识正和你妈妈说话的那个人吗？</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#8a9aa8"><span class="num">whom</span><h4>指人 · 宾语</h4><div class="eg">Mr. Smith is the person <b>with whom</b> I am working.<br>The boy <b>(whom)</b> she loved died in the war.<br><span style="color:var(--muted)">作宾语时 whom 可省略。</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#8a9aa8"><span class="num">whose</span><h4>指人/物 · 定语</h4><div class="eg">I like those books <b>whose</b> topics are about history.<br>The boy <b>whose</b> father works abroad is my deskmate.<br><span style="color:var(--muted)">whose + 名词，表所属。</span></div></div>
+      <div class="card anim" style="--i:4;--pc:#8a9aa8"><span class="num">that</span><h4>指人/物 · 主/宾/表</h4><div class="eg">A plane is a machine <b>that</b> can fly.<br>She is the pop star <b>(that)</b> I want to see very much.</div></div>
+      <div class="card anim" style="--i:5;--pc:#8a9aa8"><span class="num">which</span><h4>指物 · 主/宾</h4><div class="eg">The book <b>(which)</b> I gave you was worth $10.<br>The picture <b>which</b> was about the accident was terrible.</div></div>
+      <div class="card anim" style="--i:6;--pc:#8a9aa8"><span class="num">as</span><h4>指人/物 · 主/宾/表</h4><div class="eg">He is <b>such</b> a person <b>as</b> is respected by all of us.<br>This is <b>the same</b> pen <b>as</b> I lost yesterday.</div></div>
+    </div>
+    <div class="warn anim" style="--i:7">
+      <span>⚠️</span>
+      <div><b>成分速记：</b><b class="gold">who</b> 主/宾/表都能做；<b class="gold">whom</b> 只能做宾语；<b class="gold">whose</b> 永远带名词做定语；<b class="gold">which</b> 只指物；<b class="gold">that</b> 人、物通吃（但非限制性从句里不能用）。</div>
+    </div>
+  </section>
+
+  <!-- 5 考点1 关系副词精讲 -->
+  <section class="slide" data-title="关系副词精讲" data-sec="考点1 · 关系词">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点1</span><h2>关系副词 · 逐个精讲</h2><span class="en">Relative Adverbs</span></div>
+    <div class="grid g3">
+      <div class="card anim" style="--i:1;--pc:#9aa98d"><span class="num">when</span><h4>指时间 · 时间状语</h4><div class="frm">when ＝ on/at which</div><div class="eg">I will never forget the day <b>when</b> we met there.<br><span style="color:var(--muted)">我永远不会忘记我们相遇的那天。</span></div></div>
+      <div class="card anim" style="--i:2;--pc:#9aa98d"><span class="num">where</span><h4>指地点 · 地点状语</h4><div class="frm">where ＝ in/at which</div><div class="eg">This is the house <b>where</b> I was born.<br><span style="color:var(--muted)">这就是我出生的房子。</span></div></div>
+      <div class="card anim" style="--i:3;--pc:#9aa98d"><span class="num">why</span><h4>指原因 · 原因状语</h4><div class="frm">why ＝ for which</div><div class="eg">I can't imagine the reason <b>why</b> he turned down my offer.<br><span style="color:var(--muted)">我想不出他拒绝我的理由。</span></div></div>
+    </div>
+    <div class="formula anim" style="--i:4;--pc:#9aa98d"><span class="fb">核心</span>关系副词的含义 ＝ <b>介词 + 先行词</b>（when 时间 / where 地点 / why 原因），在从句中一律作<b>状语</b>。</div>
+    <div class="tip anim" style="--i:5">
+      <span>💡</span>
+      <div><b>如何区分用关系代词还是关系副词？</b>把先行词代入从句——如果从句<b>缺主语或宾语</b>，用<b>关系代词</b>（that/which/who）；如果从句<b>主谓宾齐全、只缺状语</b>，用<b>关系副词</b>（when/where/why）。</div>
+    </div>
+  </section>
+
+  <!-- 6 考点2 限制与非限制 -->
+  <section class="slide" data-title="限制与非限制" data-sec="考点2 · 限制与非限制">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c2a18b">考点2</span><h2>限制性 vs 非限制性定语从句</h2><span class="en">Restrictive / Non-restrictive</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">限制性定语从句</div>
+        <div class="cn-src">Her brother <b>who is now a soldier</b> always encourages her to go to college.</div>
+        <div class="ana">她那当兵的哥哥总是鼓励她上大学。<b>（暗示：或许不止一个哥哥）</b></div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">非限制性定语从句</div>
+        <div class="cn-src">Her brother<b>, who is now a soldier,</b> always encourages her to go to college.</div>
+        <div class="ana">她哥哥是当兵的，他总是鼓励她上大学。<b>（暗示：她只有一个哥哥）</b></div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card anim" style="--i:3;--pc:#c2a18b"><span class="num">1</span><h4>作用不同</h4><div class="cn">限制性：修饰限定，作宾语的关系代词<b>可省略</b>；<br>非限制性：补充说明，关系词<b>不可省略</b>。</div></div>
+      <div class="card anim" style="--i:4;--pc:#c2a18b"><span class="num">2</span><h4>翻译不同</h4><div class="cn">限制性：译成「……的……」；<br>非限制性：译成<b>两个句子</b>。</div></div>
+      <div class="card anim" style="--i:5;--pc:#c2a18b"><span class="num">3</span><h4>标点不同</h4><div class="cn">限制性：主句与从句间<b>无逗号</b>；<br>非限制性：之间有<b>逗号</b>。</div></div>
+    </div>
+    <div class="warn anim" style="--i:6">
+      <span>⚠️</span>
+      <div><b>判断标志：</b><b class="red">有无逗号</b>是区分两者的标志。非限制性定语从句中<b class="red">不能用 that</b>（只能用 which / who / whose / as 等），也<b class="red">不能省略</b>关系词。</div>
+    </div>
+  </section>
+
+  <!-- 7 考点3 whose -->
+  <section class="slide" data-title="whose 引导的定语从句" data-sec="考点3 · whose">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点3</span><h2>whose 引导的定语从句</h2><span class="en">whose + Noun</span></div>
+    <p class="anim" style="--i:1;font-size:14.5px;color:#5c564f;line-height:1.7">whose 后面<b class="gold">必须接名词</b>，先行词与该名词之间有<b>所属关系</b>；「whose + 名词」在从句中既能作<b>主语</b>，又能作<b>宾语</b>；whose 的先行词常指<b>人</b>，有时也指<b>具体事物或抽象概念</b>，此时可与 <b class="gold">of which</b> 互换。</p>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:2">
+        <div class="lead">指人 · 所属关系</div>
+        <div class="en-ref">He is the man <b>whose</b> car was stolen yesterday.</div>
+        <div class="ana">他就是昨天汽车被盗的那个人。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">指物 · 与 of which 互换</div>
+        <div class="en-ref">The house <b>whose</b> windows are open is mine.</div>
+        <div class="en-ref">= The house <b>of which the</b> windows are open is mine.</div>
+        <div class="en-ref">= The house <b>the windows of which</b> are open is mine.</div>
+        <div class="ana">窗户开着的那所房子是我的。</div>
+      </div>
+    </div>
+    <div class="ex anim" style="--i:4">
+      <div class="lead">抽象概念 · 所属关系</div>
+      <div class="en-ref">It was a meeting <b>whose</b> importance I did not realize at that time.</div>
+      <div class="ana">这次会议的重要性当时我没有意识到。（whose importance = the importance of which）</div>
+    </div>
+    <div class="formula anim" style="--i:5;--pc:#9aa98d"><span class="fb">互换公式</span>whose + 名词 ＝ <b>the + 名词 + of which</b> ＝ <b>of which + the + 名词</b></div>
+  </section>
+
+  <!-- 8 考点4 as 限制性 -->
+  <section class="slide" data-title="as 引导的限制性定语从句" data-sec="考点4 · as 限制性">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">考点4</span><h2>as 引导的限制性定语从句</h2><span class="en">as in Restrictive Clause</span></div>
+    <p class="anim" style="--i:1;font-size:14.5px;color:#5c564f;line-height:1.7">as 引导限制性定语从句时，先行词可以是<b class="gold">人</b>也可以是<b class="gold">物</b>，在从句中作主语、宾语或表语。常用于先行词被 <b class="gold">the same / such / so</b> 修饰时，即「the same … as」「such … as」「so … as」结构。</p>
+    <div class="grid g3">
+      <div class="ex anim" style="--i:2">
+        <div class="lead">such … as</div>
+        <div class="en-ref">I have never heard <b>such</b> stories <b>as</b> the teacher told.</div>
+        <div class="ana">我从未听过像老师讲的这样的故事。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">the same … as</div>
+        <div class="en-ref">The library doesn't look <b>the same as</b> it was ten years ago.</div>
+        <div class="ana">图书馆看起来和十年前不一样了。</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="lead">so … as</div>
+        <div class="en-ref">It is <b>so</b> easy a book <b>as</b> every schoolchild can read.</div>
+        <div class="ana">这是一本连小学生都能读懂的书。</div>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:5">
+      <span>⚠️</span>
+      <div><b>对比 so/such … that（结果状语从句）：</b>「This book is written in <b class="red">such easy English as</b> beginners can understand.」（定语从句，初学者都能读懂的英语）vs「… <b class="red">such easy English that</b> beginners can understand <b class="red">it</b>.」（结果状语从句，如此简单以至于…）。<b>that 引导的从句要补出 it（宾语），as 引导的从句不再补 it。</b></div>
+    </div>
+  </section>
+
+  <!-- 9 考点5 介词+which/whom -->
+  <section class="slide" data-title="介词+which/whom" data-sec="考点5 · 介词+which/whom">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点5</span><h2>介词 + which / whom</h2><span class="en">Prep + which/whom</span></div>
+    <div class="grid g2">
+      <div class="anim" style="--i:1">
+        <p style="font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:8px">介词确定的五个原则</p>
+        <table>
+          <tr><th>#</th><th>原则</th><th>示例</th></tr>
+          <tr><td>1</td><td>从句中<b>动词的习惯搭配</b></td><td class="en">turn <b>to</b> sb for help</td></tr>
+          <tr><td>2</td><td>与<b>先行词搭配</b>的具体含义</td><td class="en">an age <b>in</b> which</td></tr>
+          <tr><td>3</td><td>从句中<b>形容词 + 介词</b>的搭配</td><td class="en">be angry <b>with</b></td></tr>
+          <tr><td>4</td><td>表<b>所属</b>关系 → of which/whom</td><td class="en">the price <b>of</b> which</td></tr>
+          <tr><td>5</td><td>表<b>整体与部分</b> → of which/whom</td><td class="en">the youngest <b>of</b> whom</td></tr>
+        </table>
+      </div>
+      <div class="anim" style="--i:2">
+        <div class="ex" style="margin-top:0">
+          <div class="lead">动词搭配（turn to → to whom）</div>
+          <div class="en-ref">In the dark street, there wasn't a single person <b>who/whom she could turn to</b> (= <b>to whom</b> she could turn) for help.</div>
+          <div class="ana">在黑暗的街道上，她找不到一个可以求助的人。</div>
+        </div>
+        <div class="ex">
+          <div class="lead">先行词搭配（in an age）</div>
+          <div class="en-ref">We live in an age <b>in which</b> more information is available with greater ease than ever before.</div>
+        </div>
+        <div class="ex">
+          <div class="lead">整体与部分（the youngest of whom）</div>
+          <div class="en-ref">He has ten cousins, <b>the youngest of whom</b> is very clever.</div>
+          <div class="ana">他有十个表兄弟，其中最小的那个非常聪明。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 考点6 关系副词作状语 -->
+  <section class="slide" data-title="关系副词作状语" data-sec="考点6 · 关系副词">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点6</span><h2>关系副词在从句中作状语</h2><span class="en">Adverbial Role</span></div>
+    <div class="grid g3">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">when ＝ on/at which（时间）</div>
+        <div class="en-ref">I will never forget the days <b>when / in which</b> I worked together with them.</div>
+        <div class="ana">我永远不会忘记我和他们一起工作的日子。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">where ＝ in/at which（地点）</div>
+        <div class="en-ref">Beijing is the city <b>where / in which</b> I was born.</div>
+        <div class="ana">北京是我出生的城市。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">why ＝ for which（原因）</div>
+        <div class="en-ref">She didn't tell me the reason <b>why / for which</b> she refused the offer.</div>
+        <div class="ana">她没有告诉我她拒绝那个提议的原因。</div>
+      </div>
+    </div>
+    <div class="formula anim" style="--i:4;--pc:#9aa98d"><span class="fb">互换</span>where ＝ in/at which · when ＝ on/at which · why ＝ for which</div>
+    <div class="note anim" style="--i:5">
+      <span class="ico">🔑</span>
+      <div><b>关键：</b>关系副词引导定语从句、修饰先行词，在从句中<b class="gold">只作状语</b>。能不能换成「介词 + which」，先看先行词（时间/地点/原因）该配哪个介词，再看从句缺的是不是状语。</div>
+    </div>
+  </section>
+
+  <!-- 11 考点7 只能用 that -->
+  <section class="slide" data-title="只能用 that 的情况" data-sec="考点7 · 只能用that">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c2a18b">考点7</span><h2>只能用 that 的六种情况</h2><span class="en">that Only</span></div>
+    <div class="grid g3">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">① 先行词是不定代词</div>
+        <div class="en-ref">Do you have <b>anything that</b> is important to tell me?</div>
+        <div class="ana">nothing / something / anything / all / each 等。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">② 先行词被 all/any/some/no/every/each 修饰</div>
+        <div class="en-ref">I found <b>all</b> the books <b>that</b> he was looking for.</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">③ 被最高级 / 序数词修饰</div>
+        <div class="en-ref">This is the <b>first</b> book <b>that</b> I bought myself.<br>the <b>most</b> unforgettable film <b>that</b> I have ever seen.</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="lead">④ 被 the very/the last/the next/the only/the same 修饰</div>
+        <div class="en-ref">Posters are <b>the only</b> things <b>that</b> we can find in the room.</div>
+      </div>
+      <div class="ex anim" style="--i:5">
+        <div class="lead">⑤ 先行词既有人又有物</div>
+        <div class="en-ref">I won't forget <b>the things and the persons that</b> I saw there.</div>
+      </div>
+      <div class="ex anim" style="--i:6">
+        <div class="lead">⑥ 先行词是 who</div>
+        <div class="en-ref"><b>Who that</b> have common sense will do such silly things?</div>
+      </div>
+    </div>
+    <div class="note anim" style="--i:7">
+      <span class="ico">🔑</span>
+      <div><b>记忆口诀：</b>「<b class="gold">不定代、all/every、最高级序数、very/only/same、人+物、who</b>」——这些情况下关系词<b class="red">一律用 that</b>。</div>
+    </div>
+  </section>
+
+  <!-- 12 考点8 as 与 which -->
+  <section class="slide" data-title="as 与 which 的区别" data-sec="考点8 · as与which">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">考点8</span><h2>as 与 which 的区别（非限制性）</h2><span class="en">as vs which</span></div>
+    <p class="anim" style="--i:1;font-size:14.5px;color:#5c564f;line-height:1.7">as 和 which 都能引导<b class="gold">非限制性</b>定语从句，指代主句的<b>部分或整个句子</b>，在从句中作主语、宾语或表语。区别在<b>位置</b>：</p>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:2">
+        <div class="lead">as — 位置灵活（句首 / 句中 / 句末）</div>
+        <div class="en-ref"><b>As is known to all</b>, fish can't live without water.</div>
+        <div class="en-ref">Air, <b>as we know</b>, is gas.</div>
+        <div class="ana">as 可指前后主句提到的事实或情况，位置可前可后可中。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">which — 只能位于主句之后</div>
+        <div class="en-ref">She told us she won the match, <b>which</b> was a total surprise to everyone.</div>
+        <div class="ana">which 引导的非限制性从句只能放在主句之后。</div>
+      </div>
+    </div>
+    <div class="wordlist anim" style="--i:4"><b>as 的固定结构（表「正如 / 如同」）：</b>as we know ＝ as is known to us · as often happens · as is often the case · as we can see · as is said above</div>
+    <div class="tip anim" style="--i:5">
+      <span>💡</span>
+      <div><b>一句话区分：</b>从句<b class="gold">可提到句首</b>（表「正如」）用 <b>as</b>；从句<b class="gold">只能跟在主句后</b>（表「这件事」）用 <b>which</b>。</div>
+    </div>
+  </section>
+
+  <!-- 13 考点9 the way -->
+  <section class="slide" data-title="the way 后的定语从句" data-sec="考点9 · the way">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#8a9aa8">考点9</span><h2>先行词 the way 后的定语从句</h2><span class="en">the way + Clause</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">the way 作主语 / 宾语 → that / which</div>
+        <div class="en-ref">The way <b>(that / which)</b> he explained to us was very easy.</div>
+        <div class="ana">他向我们解释的方法非常简单。（way 是 explained 的宾语）</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">the way 作状语 → in which / that（可省略）</div>
+        <div class="en-ref">The way <b>in which / (that)</b> he solved the problem was very easy.</div>
+        <div class="ana">他解决问题的方法非常简单。（in the way 用这种方法 → in which）</div>
+      </div>
+    </div>
+    <div class="formula anim" style="--i:3;--pc:#8a9aa8"><span class="fb">规则</span>the way 作<b>主语/宾语</b> → that / which；作<b>状语</b> → in which / that（可省略），源于短语 <b>in the way</b>。</div>
+    <div class="tip anim" style="--i:4">
+      <span>💡</span>
+      <div><b>判断：</b>看 the way 在从句里是「<b class="gold">被解释/被做的对象</b>」（宾语）还是「<b class="gold">做事的方式</b>」（状语）。前者用 which，后者用 in which / that。</div>
+    </div>
+  </section>
+
+  <!-- 14 考点10 特殊形式 -->
+  <section class="slide" data-title="特殊形式的定语从句" data-sec="考点10 · 特殊形式">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#a49bb0">考点10</span><h2>特殊形式的定语从句</h2><span class="en">Special Patterns</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">① 分隔式 — 从句与先行词分离</div>
+        <div class="en-ref">I bought a painting <b>by a famous artist</b> which cost me quite a lot of money.</div>
+        <div class="en-ref">The days <b>are gone</b> when women were attached solely to household chores.</div>
+        <div class="ana">因句子平衡等需要，定语从句被状语等成分隔开。</div>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">② 混杂式 — 插入语隔离关系词与谓语</div>
+        <div class="en-ref">Tom is the only person who (<b>I believe</b>) will win the game.</div>
+        <div class="en-ref">The girl knows three foreign languages, which (<b>we all think</b>) makes it easier for her to find a job.</div>
+        <div class="ana">I think / I believe / we expect / they say / I am sure 等作插入语。</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="lead">③ 多重式 — 两个及以上从句修饰同一先行词</div>
+        <div class="en-ref">… the land <b>where</b> I have lived for 30 years <b>and where</b> there are sweet memories.</div>
+        <div class="en-ref">This is the TV set (which) I bought last week <b>and which</b> has brought a great joy to my grandparents.</div>
+        <div class="ana">第二个及之后的关系词<b>不可省略</b>。</div>
+      </div>
+      <div class="ex anim" style="--i:4">
+        <div class="lead">④ 省略式 — 介词+关系代词+不定式</div>
+        <div class="en-ref">I am trying to find a room <b>in which to</b> lay my furniture.</div>
+        <div class="en-ref">I hope I can get a hammer <b>with which to</b> fix the door.</div>
+        <div class="ana">主句主语必须与不定式的逻辑主语一致。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 考点11 that 代替关系副词 -->
+  <section class="slide" data-title="that 代替 when/where/why" data-sec="考点11 · that替代关系副词">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#9aa98d">考点11</span><h2>that 代替 when / where / why</h2><span class="en">that as Adverb</span></div>
+    <p class="anim" style="--i:1;font-size:14.5px;color:#5c564f;line-height:1.7">that 有时可代替关系副词 <b class="gold">when / where / why</b>，也可代替 <b class="gold">as / in which / at which</b> 引导定语从句，表时间、地点或原因。先行词通常是 <b class="gold">time / day / year / reason / direction / way / distance</b> 等。</p>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:2">
+        <div class="en-ref">I still remember the day <b>when / that</b> he arrived with his sister.</div>
+        <div class="en-ref">This is the second week <b>that / during which</b> he has not come for class.</div>
+        <div class="en-ref">The reason <b>that / why</b> he missed the train is that he got up late.</div>
+      </div>
+      <div class="ex anim" style="--i:3">
+        <div class="en-ref">I don't like the way <b>that / in which</b> he talks to me.</div>
+        <div class="en-ref">The wife was quite sure of the place <b>that / where</b> her husband worked.</div>
+        <div class="en-ref">The night <b>that / when</b> he left was rainy and windy.</div>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:4">
+      <span>⚠️</span>
+      <div><b>例外：</b>在「<b class="red">There came a day when…</b>」「<b class="red">The day will come when…</b>」等结构中要<b>用 when</b>；而在「<b class="gold">It is (about/high) time that…</b>」「<b class="gold">Please tell me the exact time/date that…</b>」结构中要<b>用 that</b>。</div>
+    </div>
+  </section>
+
+    <!-- 16 专项练习 I 单项选择（10 题） -->
+  <section class="slide scroll" data-title="单项选择" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 I</span><h2>单项选择（上海高考卷）</h2><span class="en">Multiple Choice</span></div>
+    <div class="grid g2" style="gap:10px">
+      <div class="mc anim" style="--i:1"><div class="q"><span class="qn">1.</span>William Hastie once suggested that history informs us of past mistakes <u>______</u> we can learn without repeating them.</div><div class="opts"><span>A. from which</span><span>B. in which</span><span>C. with whom</span><span>D. for whom</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">介词 + which：learn <b>from</b> past mistakes。</div></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q"><span class="qn">2.</span>At the Chinese art festival, there are different stands <u>______</u> artists demonstrate their skills and teach the visitors.</div><div class="opts"><span>A. where</span><span>B. which</span><span>C. that</span><span>D. when</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">where，stand 表地点，从句缺状语。</div></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q"><span class="qn">3.</span>In ancient China lived an artist <u>______</u> paintings were almost lifelike.</div><div class="opts"><span>A. who</span><span>B. that</span><span>C. whose</span><span>D. which</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">C</span><div class="mark">whose + paintings，表所属关系。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q"><span class="qn">4.</span>We have entered into an age <u>______</u> dreams have the best chance of coming true.</div><div class="opts"><span>A. which</span><span>B. what</span><span>C. when</span><span>D. that</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">C</span><div class="mark">when，age 表时间，从句缺状语。</div></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q"><span class="qn">5.</span>Now Irene Astbury works from 9 a.m. to 5 p.m. daily at the pet shop in Macclesfield, <u>______</u> she opened with her late husband Les.</div><div class="opts"><span>A. in which</span><span>B. where</span><span>C. that</span><span>D. which</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">which 作 open 的宾语（open 是及物动词）。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q"><span class="qn">6.</span>The number of smokers, <u>______</u> is reported, has dropped by 17 percent in just one year.</div><div class="opts"><span>A. it</span><span>B. which</span><span>C. what</span><span>D. as</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">D</span><div class="mark">as is reported，固定结构。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q"><span class="qn">7.</span>He may win the competition, <u>______</u> he is likely to get into the national team.</div><div class="opts"><span>A. in which case</span><span>B. in that case</span><span>C. in what case</span><span>D. in whose case</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">A</span><div class="mark">in which case，「在这种情况下」。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q"><span class="qn">8.</span>The old pictures bring them to the days <u>______</u> they spent together, <u>______</u> life was hard but happy.</div><div class="opts"><span>A. when, which</span><span>B. that, when</span><span>C. in which, which</span><span>D. as, where</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">B</span><div class="mark">第一个空 days 作 spent 的宾语 → that；第二个空缺状语 → when。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q"><span class="qn">9.</span>The way <u>______</u> he solved the problem is simple and effective.</div><div class="opts"><span>A. about which</span><span>B. in that</span><span>C. in which</span><span>D. where</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">C</span><div class="mark">in which，the way 作状语。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q"><span class="qn">10.</span>Try to ask others if there is anything <u>______</u> you can do to make their day better.</div><div class="opts"><span>A. which</span><span>B. as</span><span>C. that</span><span>D. why</span></div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">C</span><div class="mark">anything 为先行词 → 只能用 that。</div></div></details></div>
+    </div>
+  </section>
+
+<!-- 18 专项练习 II 语法填空 -->
+  <section class="slide scroll" data-title="语法填空" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 II</span><h2>语法填空（比较 a / b 两组）</h2><span class="en">Fill in the Blank</span></div>
+    <div class="grid g2" style="gap:9px">
+      <div class="mc anim" style="--i:1"><div class="q">1a. This is the house <u>______</u> I lived last year.<br>1b. This is the house <u>______</u> I bought last year.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">1a. where 1b. that / which</span><div class="mark">a 缺状语（lived 不及物）→ where；b 缺宾语 → that/which。</div></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q">2a. Beijing is the most beautiful city <u>______</u> I have ever visited.<br>2b. Beijing is the most beautiful city, <u>______</u> I spent my last summer holiday.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">2a. that 2b. where</span><div class="mark">a 最高级 → that；b 非限制性 + 缺状语 → where。</div></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q">3a. I'll spend my holiday in Shanghai, <u>______</u> lives my uncle.<br>3b. I'll spend my holiday in Shanghai, <u>______</u> lies on the coast.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">3a. where 3b. which</span><div class="mark">a 倒装（my uncle lives there）→ where；b 缺主语 → which。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q">4a. This is the very room <u>______</u> I slept in that evening.<br>4b. This is the very room <u>______</u> I slept that evening.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">4a. that / which 4b. where</span><div class="mark">a 介词 in 后有宾语 → that/which；b 缺状语 → where。</div></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q">5a. I will remember the days <u>______</u> I spent with you at college.<br>5b. I will remember the days <u>______</u> I studied with you at college.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">5a. that / which 5b. when</span><div class="mark">a spent 及物 → that/which；b 缺状语 → when。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q">6a. That is the reason <u>______</u> he didn't go to college.<br>6b. That is the reason <u>______</u> he told me yesterday.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">6a. why 6b. that / which</span><div class="mark">a 缺原因状语 → why；b told 缺宾语 → that/which。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q">7a. You could get into a situation <u>______</u> you have to decide immediately.<br>7b. This is the situation <u>______</u> the government will review later in the year.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">7a. where 7b. that / which</span><div class="mark">a 抽象地点 → where；b review 及物 → that/which。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q">8a. Do you still remember the lady <u>______</u> daughter joined the army last year?<br>8b. I often see a lady <u>______</u> comes here to sample the free puddings.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">8a. whose 8b. who / that</span><div class="mark">a 所属 → whose；b 作主语指人 → who/that。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q">9a. Great changes have taken place in China, <u>______</u> is known to all.<br>9b. She lost the game, <u>______</u> depressed her greatly.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">9a. as 9b. which</span><div class="mark">a 表「正如」→ as；b 指代前面整句 → which。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q">10a. Jean stood by the window, <u>______</u> she was watching the kids playing outside.<br>10b. Look at the window, <u>______</u> framework is made of iron, not plastic.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">10a. where 10b. whose</span><div class="mark">a 地点 → where；b 所属（framework）→ whose。</div></div></details></div>
+    </div>
+  </section>
+
+  <!-- 19 专项练习 III 语法改错 -->
+  <section class="slide scroll" data-title="语法改错" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 III</span><h2>语法改错（改出并纠正）</h2><span class="en">Error Correction</span></div>
+    <div class="grid g2" style="gap:8px">
+      <div class="mc anim" style="--i:1"><div class="q">1. I received your letter yesterday, <b class="red">what</b> really made me happy.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">what → which</span></div></details></div>
+      <div class="mc anim" style="--i:2"><div class="q">2. I eat all the food <b class="red">what</b> is provided by Mom with appreciation.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">what → that / which</span></div></details></div>
+      <div class="mc anim" style="--i:3"><div class="q">3. One afternoon <b class="red">where</b> I was in primary school, I was running on the school playground.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">where → when</span><div class="mark">afternoon 表时间。</div></div></details></div>
+      <div class="mc anim" style="--i:4"><div class="q">4. Customers will enjoy themselves in the historical environment <b class="red">what</b> is created for them.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">what → that / which</span></div></details></div>
+      <div class="mc anim" style="--i:5"><div class="q">5. He is a man of great experience, from <b class="red">who</b> much can be learned.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">who → whom</span><div class="mark">介词 from 后作宾语。</div></div></details></div>
+      <div class="mc anim" style="--i:6"><div class="q">6. …planting vegetables in their garden, <b class="red">that</b> is on the rooftop of their house.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">that → which</span><div class="mark">非限制性从句不能用 that。</div></div></details></div>
+      <div class="mc anim" style="--i:7"><div class="q">7. Around me are the things <b class="red">they</b> were very important in my life at that time.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">they → that / which</span><div class="mark">缺主语，用关系代词。</div></div></details></div>
+      <div class="mc anim" style="--i:8"><div class="q">8. This is the longest train <b class="red">which</b> I have ever seen.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">which → that</span><div class="mark">最高级修饰，只能用 that。</div></div></details></div>
+      <div class="mc anim" style="--i:9"><div class="q">9. I have bought the same dress <b class="red">which</b> she is wearing.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">which → that</span><div class="mark">the same 修饰 → that。</div></div></details></div>
+      <div class="mc anim" style="--i:10"><div class="q">10. <b class="red">Which</b> we all know, swimming is a very good sport.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">Which → As</span><div class="mark">句首表「正如」→ as。</div></div></details></div>
+      <div class="mc anim" style="--i:11"><div class="q">11. I shall never forget those years <b class="red">which</b> I lived on the farm that you visited last week.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">which → when</span><div class="mark">years 表时间，缺状语。</div></div></details></div>
+      <div class="mc anim" style="--i:12"><div class="q">12. The radio set <b class="red">which</b> I bought last week has gone wrong.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">which → that（或省略）</span><div class="mark">作宾语可省略 / 换 that。</div></div></details></div>
+      <div class="mc anim" style="--i:13"><div class="q">13. He paid the boy $10 for washing ten windows, most of <b class="red">them</b> hadn't been cleaned for at least a year.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">them → which</span><div class="mark">most of which 引导从句。</div></div></details></div>
+      <div class="mc anim" style="--i:14"><div class="q">14. The day will come <b class="red">which</b> people all over the world will win liberation.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">which → when</span><div class="mark">The day will come when… 用 when。</div></div></details></div>
+      <div class="mc anim" style="--i:15"><div class="q">15. They talked about things and persons <b class="red">who</b> they remembered in the school.</div><details class="reveal"><summary><span class="caret">▸</span> 答案</summary><div class="ans"><span class="en">who → that</span><div class="mark">人+物并列 → 只能用 that。</div></div></details></div>
+    </div>
+  </section>
+
+  <!-- 20 专项练习 IV 语篇填空 -->
+  <section class="slide scroll" data-title="语篇填空" data-sec="专项练习">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#c09892">专项练习 IV</span><h2>语篇填空（A / B 两篇）</h2><span class="en">Cloze</span></div>
+    <div class="grid g2">
+      <div class="ex anim" style="--i:1">
+        <div class="lead">A 篇</div>
+        <div class="cn-src" style="font-size:14px">I have a dog, <u>1</u> ears are long. I often walk it in the park, <u>2</u> the air is fresh. The reason <u>3</u> I am fond of walking my dog is that it does good to its health. However, there was a time <u>4</u> I hated walking the dog. At one time, we lived in an old house <u>5</u> was located on the river bank. There was an atmosphere <u>6</u> made me upset. The dog barked loudly at night, <u>7</u> made me unable to sleep… I feel proud of it, of <u>9</u> I feel proud. <u>10</u> is often the case, the dog is loyal to me.</div>
+        <details class="reveal"><summary><span class="caret">▸</span> 参考答案</summary><div class="ans"><span class="en">1 whose 2 where 3 why 4 when 5 that/which 6 that/which 7 which 8 where 9 which 10 As</span></div></details>
+      </div>
+      <div class="ex anim" style="--i:2">
+        <div class="lead">B 篇</div>
+        <div class="cn-src" style="font-size:14px">There was a time <u>1</u> I was tired of learning English… And this is the reason <u>2</u> my father forced me to join a 30-day training in an English club… When I first came to the club, <u>3</u> I met many strangers, I missed my parents. Fortunately, my guide <u>4</u> teacher was Li Yang communicated with me face to face, from <u>5</u> I gained some useful instructions… activities <u>6</u> we did… my father and the guide <u>7</u> encouraged me… into <u>8</u> I put my entire energy… through <u>9</u> I can memorize many new words. <u>10</u> our English teacher says, "…we will conquer English sooner or later."</div>
+        <details class="reveal"><summary><span class="caret">▸</span> 参考答案</summary><div class="ans"><span class="en">1 when 2 why 3 where 4 whose 5 whom 6 that/which 7 who/that 8 which 9 which 10 As</span></div></details>
+      </div>
+    </div>
+    <div class="tip anim" style="--i:3">
+      <span>💡</span>
+      <div><b>语篇填空的套路：</b>先找<b>先行词</b>（人/物/时/地/因），再看从句<b>缺什么成分</b>——缺主语/宾语用关系代词，缺状语用关系副词，表所属用 whose，表「正如」用 as。</div>
+    </div>
+  </section>
+
+  <!-- 21 小结 -->
+  <section class="slide" data-title="本章小结" data-sec="收尾">
+    <div class="head anim" style="--i:0"><span class="part-badge" style="--pc:#b99c6a">收尾</span><h2>本章小结</h2><span class="en">Summary</span></div>
+    <div class="grid g2">
+      <div class="sum-block anim" style="--i:1">
+        <h4><span class="dot" style="background:#8a9aa8"></span>关系词选择（两步走）</h4>
+        <ul>
+          <li><b>先看先行词</b>：人 / 物 / 时间 / 地点 / 原因。</li>
+          <li><b>再看从句成分</b>：缺主/宾 → 关系代词；缺状语 → 关系副词。</li>
+          <li><b>表所属</b>：whose（+名词）＝ of which。</li>
+          <li><b>关系副词</b>：when/where/why ＝ 介词 + which。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:2">
+        <h4><span class="dot" style="background:#c2a18b"></span>只能用 that 的情况</h4>
+        <ul>
+          <li><b>先行词</b>是不定代词（anything/all…）。</li>
+          <li>被 all/any/some/no/every/each 修饰。</li>
+          <li>被<b>最高级 / 序数词</b>修饰。</li>
+          <li>被 the very/the last/the only/the same 修饰。</li>
+          <li>先行词<b>既有人又有物</b>，或先行词是 who。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:3">
+        <h4><span class="dot" style="background:#b99c6a"></span>as 的两个身份</h4>
+        <ul>
+          <li><b>限制性</b>：the same…as / such…as / so…as。</li>
+          <li><b>非限制性</b>：as is known to all / as is often the case（位置灵活）。</li>
+          <li>对比 <b>so/such…that</b>：that 从句要补出宾语 it。</li>
+        </ul>
+      </div>
+      <div class="sum-block anim" style="--i:4">
+        <h4><span class="dot" style="background:#a49bb0"></span>特殊形式</h4>
+        <ul>
+          <li><b>分隔式</b>：从句与先行词分离。</li>
+          <li><b>混杂式</b>：I think/I believe 等插入语。</li>
+          <li><b>多重式</b>：第二及之后的关系词不可省略。</li>
+          <li><b>省略式</b>：介词+关系代词+不定式。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn anim" style="--i:5">
+      <span>⚠️</span>
+      <div><b>最易失分的五处：</b>① 非限制性从句误用 that；② 介词后误用 that（应用 whom/which）；③ 缺状语误用关系代词；④ 最高级/序数词后误用 which；⑤ as 与 which 的位置混用。</div>
+    </div>
+    <div class="motto anim" style="--i:6">
+      一看先行词 · 二看缺成分 · 三看有无逗号 —— <span>定语从句，两步定关系词</span>
+    </div>
+  </section>
+
+</div>
+
+<div id="nav">
+  <button id="prev" aria-label="上一页" title="上一页 (←)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="counter"><b id="cur">1</b> / <span id="total">20</span></div>
+  <button id="next" aria-label="下一页" title="下一页 (→)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <button id="menuBtn" aria-label="目录" title="目录">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    <span>目录</span>
+  </button>
+  <button id="fs" aria-label="全屏" title="全屏 (F)">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+  </button>
+</div>
+<div id="hint">← → 翻页 · 空格下一页 · F 全屏 · 左侧手柄抽拉目录</div>
+
+<div id="drawerTab" title="打开目录">
+  <span class="darr">▸</span><span>目 录</span>
+</div>
+<div id="drawerOverlay">
+  <div id="drawerPanel">
+    <div class="dp-head">
+      <div class="k">目录</div>
+      <h3>定语从句</h3>
+      <div class="sub">关系代词 · 关系副词 · 限制与非限制</div>
+      <button class="close" id="drawerClose" aria-label="关闭">✕</button>
+    </div>
+    <div id="drawerList"></div>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const curEl = document.getElementById('cur');
+  const totalEl = document.getElementById('total');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const fsBtn = document.getElementById('fs');
+  const menuBtn = document.getElementById('menuBtn');
+  const drawerTab = document.getElementById('drawerTab');
+  const drawerClose = document.getElementById('drawerClose');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerList = document.getElementById('drawerList');
+  const progress = document.getElementById('progress');
+  let idx = 0;
+  totalEl.textContent = total;
+
+  const SEC_COLORS = {
+    '封面':'#b99c6a', '导读':'#b99c6a', '收尾':'#b99c6a',
+    '考点1 · 关系词':'#8a9aa8', '考点2 · 限制与非限制':'#c2a18b',
+    '考点3 · whose':'#9aa98d', '考点4 · as 限制性':'#b99c6a',
+    '考点5 · 介词+which/whom':'#8a9aa8', '考点6 · 关系副词':'#9aa98d',
+    '考点7 · 只能用that':'#c2a18b', '考点8 · as与which':'#b99c6a',
+    '考点9 · the way':'#8a9aa8', '考点10 · 特殊形式':'#a49bb0',
+    '考点11 · that替代关系副词':'#9aa98d', '专项练习':'#c09892'
+  };
+
+  (function buildMenu(){
+    const groups = [];
+    const map = {};
+    slides.forEach((s,i)=>{
+      const sec = s.dataset.sec || '其他';
+      const title = s.dataset.title || ('第'+(i+1)+'页');
+      if(!map[sec]){ map[sec] = {sec, items:[]}; groups.push(map[sec]); }
+      map[sec].items.push({title, i});
+    });
+    groups.forEach(g=>{
+      const h = document.createElement('div');
+      h.className = 'dp-sec';
+      const c = SEC_COLORS[g.sec] || '#8a8378';
+      h.innerHTML = '<span class="swatch" style="background:'+c+'"></span><span>'+g.sec+'</span>';
+      drawerList.appendChild(h);
+      g.items.forEach(it=>{
+        const b = document.createElement('button');
+        b.className = 'dp-item';
+        b.innerHTML = '<span class="n">'+ (it.i+1) +'</span><span>'+ it.title +'</span>';
+        b.addEventListener('click', ()=>{ go(it.i); closeDrawer(); });
+        drawerList.appendChild(b);
+      });
+    });
+  })();
+
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle('active', i===idx);
+      s.classList.toggle('prev', i<idx);
+    });
+    curEl.textContent = idx+1;
+    progress.style.width = ((idx+1)/total*100) + '%';
+    prevBtn.disabled = idx===0;
+    nextBtn.disabled = idx===total-1;
+    Array.from(drawerList.querySelectorAll('.dp-item')).forEach((b,i)=>{
+      b.classList.toggle('active', i===idx);
+    });
+  }
+  function go(n){ idx = Math.max(0, Math.min(total-1, n)); render(); }
+  function closeDrawer(){ drawerOverlay.classList.remove('open'); drawerTab.querySelector('.darr').textContent='▸'; }
+  function openDrawer(){ drawerOverlay.classList.add('open'); drawerTab.querySelector('.darr').textContent='◂'; }
+
+  prevBtn.addEventListener('click', ()=>go(idx-1));
+  nextBtn.addEventListener('click', ()=>go(idx+1));
+  menuBtn.addEventListener('click', openDrawer);
+  drawerTab.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', (e)=>{ if(e.target===drawerOverlay) closeDrawer(); });
+
+  document.addEventListener('keydown', (e)=>{
+    if(drawerOverlay.classList.contains('open')){
+      if(e.key==='Escape') closeDrawer();
+      return;
+    }
+    if(e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown'){ e.preventDefault(); go(idx+1); }
+    else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(idx-1); }
+    else if(e.key==='Home'){ go(0); }
+    else if(e.key==='End'){ go(total-1); }
+    else if(e.key==='m' || e.key==='M'){ openDrawer(); }
+    else if(e.key==='f' || e.key==='F'){
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else { document.documentElement.requestFullscreen(); }
+    }
+  });
+  fsBtn.addEventListener('click', ()=>{
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else { document.documentElement.requestFullscreen(); }
+  });
+  let touchX=null;
+  document.addEventListener('touchstart', e=>{ touchX=e.touches[0].clientX; });
+  document.addEventListener('touchend', e=>{
+    if(touchX===null) return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>50){ dx<0?go(idx+1):go(idx-1); }
+    touchX=null;
+  });
+  render();
+</script>
+</body>
+</html>
